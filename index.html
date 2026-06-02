@@ -1,0 +1,2040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 1 — An Intro to Research: Process, Paradigms & Theories | Mixed Methods Research Crash Course</title>
+<style>
+:root {
+  --navy:#1B3A6B; --gold:#C9A84C; --teal:#2A7B6F; --slate:#4A5568;
+  --light:#F0F4F8; --gold-bg:#FDF6E3; --teal-bg:#E6F4F1;
+  --white:#ffffff; --text:#2D3748; --correct:#276749; --wrong:#9B2335;
+  --correct-bg:#C6F6D5; --wrong-bg:#FED7D7; --purple:#6B46C1;
+  --red:#9B2335; --orange:#C05621;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#0f0f23;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;overflow:hidden;}
+
+/* ── Shell ── */
+#shell{width:100%;max-width:1100px;height:100vh;display:flex;flex-direction:column;}
+#top-bar{background:rgba(27,58,107,.95);color:white;padding:8px 20px;display:flex;align-items:center;gap:12px;border-bottom:3px solid var(--gold);flex-shrink:0;}
+#top-bar .lab{font-size:.75em;opacity:.7;white-space:nowrap;}
+#top-bar .title{flex:1;font-size:.85em;font-weight:700;color:var(--gold);}
+#progress-bar{height:4px;background:rgba(255,255,255,.2);border-radius:2px;overflow:hidden;width:160px;}
+#progress-fill{height:100%;background:var(--teal);border-radius:2px;transition:width .4s;}
+#slide-counter{font-size:.75em;opacity:.7;white-space:nowrap;}
+#stage{flex:1;overflow:hidden;position:relative;}
+
+/* ── Slides ── */
+.slide{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  padding:22px 32px 14px;opacity:0;pointer-events:none;transition:opacity .22s;
+  background:linear-gradient(135deg,#1a1a3e 0%,#162840 100%);
+  color:white;overflow-y:auto;
+}
+.slide.active{opacity:1;pointer-events:auto;}
+.slide-cover{background:linear-gradient(135deg,var(--navy) 0%,#0d1f3c 100%);}
+.slide-section{background:linear-gradient(135deg,#1a2a1a 0%,#0d2020 100%);}
+
+.slide-title{font-size:1.55em;font-weight:700;color:var(--gold);margin-bottom:4px;line-height:1.2;}
+.sub-title{font-size:.88em;color:rgba(255,255,255,.65);margin-bottom:14px;}
+
+/* ── Nav ── */
+#nav{background:rgba(27,58,107,.9);padding:8px 20px;display:flex;align-items:center;gap:10px;border-top:2px solid rgba(201,168,76,.3);flex-shrink:0;}
+.nav-btn{background:var(--gold);color:#2a1800;border:none;border-radius:6px;padding:7px 18px;font-weight:700;cursor:pointer;font-size:.85em;}
+.nav-btn:disabled{opacity:.35;cursor:not-allowed;}
+#dots{display:flex;gap:4px;flex:1;justify-content:center;flex-wrap:wrap;}
+.dot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.25);cursor:pointer;border:none;transition:all .2s;}
+.dot.visited{background:rgba(201,168,76,.5);}
+.dot.current{background:var(--gold);transform:scale(1.3);}
+
+/* ── Cards ── */
+.card{background:rgba(255,255,255,.08);border-radius:10px;padding:14px 16px;border:1px solid rgba(255,255,255,.12);}
+.card.gold{background:rgba(201,168,76,.12);border-color:rgba(201,168,76,.3);}
+.card.teal{background:rgba(42,123,111,.15);border-color:rgba(42,123,111,.4);}
+.card.purple{background:rgba(107,70,193,.15);border-color:rgba(107,70,193,.4);}
+.card.red{background:rgba(155,35,53,.15);border-color:rgba(155,35,53,.4);}
+.note{background:rgba(42,123,111,.15);border-left:4px solid var(--teal);border-radius:0 8px 8px 0;padding:10px 14px;font-size:.85em;color:rgba(255,255,255,.85);}
+.tag{display:inline-block;background:var(--navy);color:white;border-radius:12px;padding:2px 10px;font-size:.72em;font-weight:700;margin-bottom:8px;}
+
+/* ── Flip cards ── */
+.flip-card{perspective:800px;cursor:pointer;}
+.flip-inner{transition:transform .5s;transform-style:preserve-3d;position:relative;}
+.flip-inner.flipped{transform:rotateY(180deg);}
+.flip-front,.flip-back{backface-visibility:hidden;border-radius:10px;padding:14px 16px;}
+.flip-front{background:rgba(201,168,76,.15);border:2px solid rgba(201,168,76,.4);}
+.flip-back{background:rgba(42,123,111,.2);border:2px solid rgba(42,123,111,.5);transform:rotateY(180deg);position:absolute;inset:0;}
+.flip-front h4{color:var(--gold);font-size:1em;margin-bottom:6px;}
+.flip-back h4{color:#7ee8d8;font-size:.9em;margin-bottom:6px;}
+
+/* ── Tables ── */
+.table-grid{width:100%;border-collapse:collapse;font-size:.82em;}
+.table-grid th{padding:7px 10px;text-align:left;font-weight:700;}
+.table-grid td{padding:7px 10px;border-bottom:1px solid rgba(255,255,255,.08);vertical-align:top;line-height:1.45;}
+.table-grid tr:last-child td{border-bottom:none;}
+
+/* ── Two-col ── */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;}
+
+/* ── Reflection ── */
+.reflection-area{width:100%;border:2px solid rgba(201,168,76,.35);border-radius:8px;padding:10px 12px;background:rgba(0,0,0,.3);color:white;font-family:inherit;font-size:.87em;resize:vertical;min-height:70px;}
+.reflection-area::placeholder{color:rgba(255,255,255,.4);}
+.reflection-save{background:var(--teal);color:white;border:none;border-radius:6px;padding:6px 14px;cursor:pointer;font-size:.82em;font-weight:700;}
+.reflection-saved{color:var(--teal);font-size:.8em;display:none;margin-left:8px;}
+
+/* ── Content list ── */
+.content-list{list-style:none;display:flex;flex-direction:column;gap:5px;padding:0;}
+.content-list li{padding-left:18px;position:relative;font-size:.87em;line-height:1.4;}
+.content-list li::before{content:'▸';color:var(--gold);position:absolute;left:0;}
+
+/* ── Paradigm tabs ── */
+.para-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;}
+.para-tab{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:5px 14px;font-size:.78em;cursor:pointer;color:rgba(255,255,255,.7);transition:all .2s;}
+.para-tab.active{color:white;font-weight:700;}
+.para-tab[data-p="post"]{border-color:#3182CE;}.para-tab[data-p="post"].active{background:#3182CE;}
+.para-tab[data-p="con"]{border-color:var(--teal);}.para-tab[data-p="con"].active{background:var(--teal);}
+.para-tab[data-p="prag"]{border-color:var(--gold);}.para-tab[data-p="prag"].active{background:rgba(201,168,76,.7);color:#2a1800;}
+.para-tab[data-p="trans"]{border-color:var(--purple);}.para-tab[data-p="trans"].active{background:var(--purple);}
+.para-tab[data-p="indig"]{border-color:#276749;}.para-tab[data-p="indig"].active{background:#276749;}
+.para-panel{display:none;}.para-panel.visible{display:block;}
+
+/* ── Quiz ── */
+.quiz-opt{display:flex;align-items:flex-start;gap:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:10px 14px;cursor:pointer;margin-bottom:7px;font-size:.87em;transition:all .2s;}
+.quiz-opt:hover{background:rgba(255,255,255,.12);}
+.quiz-opt.correct{background:var(--correct-bg);color:var(--correct);border-color:var(--correct);}
+.quiz-opt.wrong{background:var(--wrong-bg);color:var(--wrong);border-color:var(--wrong);}
+.quiz-opt input{flex-shrink:0;margin-top:3px;accent-color:var(--teal);}
+
+/* ── Drag-drop ── */
+.drag-item{background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.4);border-radius:8px;padding:8px 12px;cursor:grab;font-size:.83em;margin-bottom:6px;user-select:none;}
+.drag-item:active{cursor:grabbing;opacity:.7;}
+.drop-zone{min-height:60px;background:rgba(255,255,255,.04);border:2px dashed rgba(255,255,255,.2);border-radius:8px;padding:8px;margin-bottom:8px;}
+.drop-zone.over{border-color:var(--teal);background:rgba(42,123,111,.1);}
+
+/* ── Theory diagram ── */
+.theory-step{background:rgba(255,255,255,.07);border-radius:8px;padding:10px 12px;border-left:4px solid var(--gold);font-size:.84em;cursor:pointer;transition:all .2s;}
+.theory-step:hover,.theory-step.open{background:rgba(201,168,76,.12);border-left-color:var(--gold);}
+.theory-step .detail{display:none;margin-top:8px;font-size:.92em;color:rgba(255,255,255,.75);line-height:1.5;}
+.theory-step.open .detail{display:block;}
+
+/* ── Meter ── */
+.meter-wrap{display:flex;flex-direction:column;gap:6px;}
+.meter-row{display:flex;align-items:center;gap:10px;font-size:.82em;}
+.meter-bar{flex:1;height:10px;background:rgba(255,255,255,.1);border-radius:5px;overflow:hidden;}
+.meter-fill{height:100%;border-radius:5px;transition:width .8s;}
+
+/* ── Section break style ── */
+.slide-section .slide-title{color:white;font-size:2em;}
+.slide-section .sub-title{font-size:1em;color:rgba(255,255,255,.7);}
+.big-number{font-size:4em;font-weight:900;color:var(--gold);opacity:.15;position:absolute;right:32px;top:20px;}
+
+/* ── Reset btn ── */
+.reset-btn{background:rgba(255,255,255,.1);color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.2);border-radius:6px;padding:5px 12px;cursor:pointer;font-size:.78em;}
+</style>
+</head>
+<body>
+<div id="shell">
+<div id="top-bar">
+  <span class="lab">Mixed Methods Research Crash Course</span>
+  <span class="title">Week 1 — An Intro to Research</span>
+  <div id="progress-bar"><div id="progress-fill"></div></div>
+  <span id="slide-counter"></span>
+</div>
+
+<div id="stage">
+
+<!-- ═══ S1 COVER ═══ -->
+<div class="slide slide-cover active" id="s1">
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:16px;">
+    <div style="font-size:.8em;letter-spacing:.12em;opacity:.6;text-transform:uppercase;">Mixed Methods Research Crash Course</div>
+    <h1 style="font-size:2.4em;font-weight:900;color:var(--gold);line-height:1.1;">Week 1</h1>
+    <div style="font-size:.85em;color:rgba(255,255,255,.8);margin-top:4px;">Jenika Towana Scott, M.S.W. (PhD Student)</div>
+    <h2 style="font-size:1.2em;font-weight:400;color:white;max-width:620px;">An Intro to Research: Process, Paradigms &amp; Theories<br><span style="font-size:.82em;opacity:.85;color:var(--gold);">How Does Your Worldview Shape Your Research?</span></h2>
+    <div style="width:80px;height:3px;background:var(--gold);border-radius:2px;"></div>
+    <div style="display:flex;gap:24px;margin-top:10px;flex-wrap:wrap;justify-content:center;">
+      <div class="card" style="text-align:center;min-width:130px;"><div style="font-size:1.4em;margin-bottom:4px;">🧭</div><div style="font-size:.8em;color:rgba(255,255,255,.7);">Paradigms</div></div>
+      <div class="card" style="text-align:center;min-width:130px;"><div style="font-size:1.4em;margin-bottom:4px;">🌱</div><div style="font-size:.8em;color:rgba(255,255,255,.7);">Theory as Living Tool</div></div>
+      <div class="card" style="text-align:center;min-width:130px;"><div style="font-size:1.4em;margin-bottom:4px;">🔍</div><div style="font-size:.8em;color:rgba(255,255,255,.7);">Reflexivity</div></div>
+      <div class="card" style="text-align:center;min-width:130px;"><div style="font-size:1.4em;margin-bottom:4px;">✊🏾</div><div style="font-size:.8em;color:rgba(255,255,255,.7);">Research for Justice</div></div>
+    </div>
+    <div style="font-size:.78em;opacity:.5;margin-top:8px;">Grounded in: Mertens (2023) · Intro to Research Pt. 2 · Sellers (1998) · Cross et al. (2022) · Boyd et al. (2025)</div>
+  </div>
+</div>
+
+<!-- ═══ S2 AGENDA ═══ -->
+<div class="slide" id="s2">
+  <h2 class="slide-title">Week 1 Roadmap</h2>
+  <h3 class="sub-title">Three Sessions — Monday, Tuesday, Wednesday</h3>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;flex:1;overflow:auto;">
+    <div class="card" style="border-top:3px solid rgba(255,255,255,.3);">
+      <h4 style="color:rgba(255,255,255,.8);margin-bottom:8px;">FOUNDATIONS</h4>
+      <ul class="content-list">
+        <li>Types of knowledge (7 sources)</li>
+        <li>Why we do research</li>
+        <li>Research method &amp; data</li>
+        <li>5-step process cycle</li>
+        <li>Knowledge-Level Continuum</li>
+      </ul>
+    </div>
+    <div class="card" style="border-top:3px solid var(--gold);">
+      <h4 style="color:var(--gold);margin-bottom:8px;">MON — Paradigms</h4>
+      <ul class="content-list">
+        <li>What is a paradigm? Why does it matter?</li>
+        <li>The Four Dimensions: Axiology, Ontology, Epistemology, Methodology</li>
+        <li>5 Paradigms overview (Mertens, 2023)</li>
+        <li><strong>Activity:</strong> Paradigm Match — classify real studies</li>
+      </ul>
+    </div>
+    <div class="card teal" style="border-top:3px solid var(--teal);">
+      <h4 style="color:#7ee8d8;margin-bottom:8px;">TUE — Theory</h4>
+      <ul class="content-list">
+        <li>What IS theory? (Brekke, Thyer, Watkins)</li>
+        <li>Theory as a living, breathing instrument</li>
+        <li>Key frameworks in Black men's research (MMRI, Nigrescence, Racial Socialization)</li>
+        <li><strong>Activity:</strong> Theory Mapping — connect a theory to a study</li>
+      </ul>
+    </div>
+    <div class="card purple" style="border-top:3px solid var(--purple);">
+      <h4 style="color:#c4b5fd;margin-bottom:8px;">WED — Reflexivity</h4>
+      <ul class="content-list">
+        <li>What is reflexivity? (Levitt, 2025; Mertens)</li>
+        <li>Positionality — who are you in the research?</li>
+        <li>Ethics in context: power, trust, and community</li>
+        <li><strong>Activity:</strong> Paradigm Self-Assessment + Four-Minute Journal</li>
+      </ul>
+    </div>
+    </div>
+  <div class="note" style="margin-top:12px;">
+    <strong>Big Question for the Week:</strong> Before you design a single study, you make dozens of assumptions about reality, knowledge, ethics, and whose voices matter. A paradigm is the name for that bundle of assumptions. Where do yours come from?
+  </div>
+</div>
+
+<!-- ═══ S3 BRIDGE FROM WEEK 1 ═══ -->
+<div class="slide" id="s3">
+  <h2 class="slide-title">Setting the Stage: What is Research?</h2>
+  <h3 class="sub-title">You know WHAT research is. Now we ask: from WHERE do you research?</h3>
+  <div class="two-col" style="margin-bottom:12px;">
+    <div class="card gold">
+      <h4 style="color:var(--gold);margin-bottom:8px;">✅ Week 1 — You Learned:</h4>
+      <ul class="content-list">
+        <li>The 5 ways of acquiring knowledge</li>
+        <li>The research process (5-step cycle)</li>
+        <li>QUAL vs. QUANT characteristics</li>
+        <li>The Knowledge-Level Continuum</li>
+        <li>MMR definition (Watkins &amp; Gioia)</li>
+        <li>Research ethics &amp; the Belmont Report</li>
+      </ul>
+    </div>
+    <div class="card teal">
+      <h4 style="color:#7ee8d8;margin-bottom:8px;">🔭 Week 1 — Core Questions:</h4>
+      <ul class="content-list">
+        <li>What assumptions are built INTO your research before you start?</li>
+        <li>What does "reality" even mean — and who gets to define it?</li>
+        <li>Is the researcher ever truly objective?</li>
+        <li>How do your values shape your methods?</li>
+        <li>What theories guide research on Black men?</li>
+        <li>What does it mean to research FOR justice?</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card" style="border-left:4px solid var(--gold);padding:12px 16px;">
+    <p style="font-size:.88em;line-height:1.6;">"Mixed methods researchers work from different sets of assumptions; these sets of assumptions are called <strong style="color:var(--gold);">paradigms</strong>. They serve to guide researchers' thinking and choices. Mixed methods researchers emphasize the importance of being consciously aware of the paradigmatic assumptions that guide their methodological choices."</p>
+    <p style="font-size:.75em;opacity:.65;margin-top:6px;">— Mertens (2023), <em>Mixed Methods Research</em></p>
+  </div>
+</div>
+
+<!-- ═══ S4 WHAT IS A PARADIGM ═══ -->
+
+<!-- ═══ S4 SECTION BREAK — RESEARCH FOUNDATIONS ═══ -->
+<div class="slide slide-section" id="s4">
+  <div class="big-number">00</div>
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:20px;">
+    <div style="font-size:.8em;letter-spacing:.1em;opacity:.5;margin-bottom:10px;">SECTION ZERO — FOUNDATIONS</div>
+    <h2 class="slide-title" style="font-size:2.2em;">Research Foundations</h2>
+    <p class="sub-title" style="font-size:1em;max-width:560px;">Before we debate paradigms or choose theories, we need a shared foundation: How do we know what we know? What counts as data? Why does research matter at all?</p>
+    <div style="margin-top:20px;max-width:560px;">
+      <p style="font-size:.85em;opacity:.7;font-style:italic;">"Without data, we are stuck with intuition, tradition, and authority — all sources that can be wrong. Data is how we move from guessing to knowing. It is how we challenge stereotypes with evidence."</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S5 TYPES OF KNOWLEDGE ═══ -->
+<div class="slide" id="s5">
+  <h2 class="slide-title">Types of Knowledge — How Do We Know What We Know?</h2>
+  <h3 class="sub-title">Seven sources of knowledge — each with real strengths and real limits</h3>
+  <div style="display:flex;flex-direction:column;gap:6px;flex:1;overflow:auto;">
+    <div class="two-col" style="gap:7px;">
+      <div class="card" style="border-left:4px solid var(--gold);">
+        <h4 style="color:var(--gold);margin-bottom:3px;">🏛️ Authority</h4>
+        <p style="font-size:.81em;line-height:1.45;">Knowledge from individuals in positions of power or expertise — doctors, professors, presidents. <em style="opacity:.65;">Limit: Authority figures can be fallible and give conflicting information.</em></p>
+      </div>
+      <div class="card" style="border-left:4px solid var(--teal);">
+        <h4 style="color:#7ee8d8;margin-bottom:3px;">👁️ Experience</h4>
+        <p style="font-size:.81em;line-height:1.45;">Knowledge from personal observations and past experiences. <em style="opacity:.65;">Limit: Different people draw different conclusions from the same event.</em></p>
+      </div>
+      <div class="card" style="border-left:4px solid var(--purple);">
+        <h4 style="color:#c4b5fd;margin-bottom:3px;">🌍 Cultural &amp; Traditional</h4>
+        <p style="font-size:.81em;line-height:1.45;">Knowledge passed down through generations — customs, practices, belief systems. <em style="opacity:.65;">Limit: May reflect historical inequities and embedded power imbalances.</em></p>
+      </div>
+      <div class="card" style="border-left:4px solid #C05621;">
+        <h4 style="color:#FBD38D;margin-bottom:3px;">🙏 Faith</h4>
+        <p style="font-size:.81em;line-height:1.45;">Belief without proof — often sacred and absolute. <em style="opacity:.65;">Contrast: Faith-based knowledge operates differently from scientific knowledge — neither invalidates the other.</em></p>
+      </div>
+      <div class="card" style="border-left:4px solid #3182CE;">
+        <h4 style="color:#63B3ED;margin-bottom:3px;">📺 Media</h4>
+        <p style="font-size:.81em;line-height:1.45;">Knowledge from internet, television, radio, and print. <em style="opacity:.65;">Limit: Confirmation bias — tendency to believe information confirming existing beliefs, leading to misinformation.</em></p>
+      </div>
+      <div class="card gold">
+        <h4 style="color:var(--gold);margin-bottom:3px;">🔬 Science</h4>
+        <p style="font-size:.81em;line-height:1.45;">Empirical methods focused on observable, objective phenomena. <em style="opacity:.65;">Value: More reliable due to built-in mechanisms to catch and correct its own errors — but not perfect.</em></p>
+      </div>
+    </div>
+    <div class="card" style="border-left:4px solid rgba(255,255,255,.3);">
+      <h4 style="color:rgba(255,255,255,.8);margin-bottom:3px;">🧠 Intuition</h4>
+      <p style="font-size:.81em;line-height:1.45;">The gut feeling — it just feels true. <em style="opacity:.65;">Problem: Gut feelings reflect our biases. What feels obvious may be shaped by stereotypes. Not to be confused with professional judgment grounded in expertise.</em></p>
+    </div>
+    <div class="note" style="font-size:.81em;">
+      <strong>None of these sources is perfect — including research.</strong> But research has built-in mechanisms to catch and correct its own errors. That is what makes it different.
+    </div>
+    <!-- KNOWLEDGE SOURCE AUDIT -->
+    <div style="background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.3);border-radius:10px;padding:12px 14px;margin-top:4px;">
+      <h4 style="color:var(--gold);margin-bottom:8px;font-size:.9em;">📋 Knowledge Source Audit — African American Men &amp; Mental Health</h4>
+      <p style="font-size:.78em;opacity:.75;margin-bottom:8px;">For each row, think of something you "know" about African American men and mental health. Complete every column honestly.</p>
+      <div style="overflow-x:auto;">
+        <table style="width:100%;border-collapse:collapse;font-size:.78em;">
+          <thead>
+            <tr style="background:rgba(201,168,76,.15);">
+              <th style="padding:5px 7px;text-align:left;border-bottom:1px solid rgba(255,255,255,.15);color:var(--gold);width:28%;">Belief or "Fact"</th>
+              <th style="padding:5px 7px;text-align:left;border-bottom:1px solid rgba(255,255,255,.15);color:#7ee8d8;width:24%;">Knowledge Source / Authority</th>
+              <th style="padding:5px 7px;text-align:center;border-bottom:1px solid rgba(255,255,255,.15);color:#c4b5fd;width:14%;">Confidence (1–5)</th>
+              <th style="padding:5px 7px;text-align:left;border-bottom:1px solid rgba(255,255,255,.15);color:#63B3ED;width:34%;">Could It Be Tested? How?</th>
+            </tr>
+          </thead>
+          <tbody id="audit-tbody">
+            <tr style="border-bottom:1px solid rgba(255,255,255,.07);">
+              <td style="padding:4px 6px;"><textarea class="reflection-area" id="ka-belief-1" rows="2" placeholder='e.g., "Black men don't go to therapy"' style="min-height:40px;font-size:.85em;"></textarea></td>
+              <td style="padding:4px 6px;"><textarea class="reflection-area" id="ka-source-1" rows="2" placeholder="e.g., TV, school, family" style="min-height:40px;font-size:.85em;"></textarea></td>
+              <td style="padding:4px 6px;text-align:center;"><select id="ka-conf-1" style="background:rgba(255,255,255,.08);color:white;border:1px solid rgba(255,255,255,.2);border-radius:4px;padding:4px 6px;width:100%;font-size:.95em;"><option value="">—</option><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></td>
+              <td style="padding:4px 6px;"><textarea class="reflection-area" id="ka-test-1" rows="2" placeholder="e.g., Yes — survey study of help-seeking attitudes" style="min-height:40px;font-size:.85em;"></textarea></td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,.07);">
+              <td style="padding:4px 6px;"><textarea class="reflection-area" id="ka-belief-2" rows="2" placeholder="Your second belief..." style="min-height:40px;font-size:.85em;"></textarea></td>
+              <td style="padding:4px 6px;"><textarea class="reflection-area" id="ka-source-2" rows="2" placeholder="Source / authority..." style="min-height:40px;font-size:.85em;"></textarea></td>
+              <td style="padding:4px 6px;text-align:center;"><select id="ka-conf-2" style="background:rgba(255,255,255,.08);color:white;border:1px solid rgba(255,255,255,.2);border-radius:4px;padding:4px 6px;width:100%;font-size:.95em;"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></td>
+              <td style="padding:4px 6px;"><textarea class="reflection-area" id="ka-test-2" rows="2" placeholder="Could it be tested?..." style="min-height:40px;font-size:.85em;"></textarea></td>
+            </tr>
+            <tr>
+              <td style="padding:4px 6px;"><textarea class="reflection-area" id="ka-belief-3" rows="2" placeholder="Your third belief..." style="min-height:40px;font-size:.85em;"></textarea></td>
+              <td style="padding:4px 6px;"><textarea class="reflection-area" id="ka-source-3" rows="2" placeholder="Source / authority..." style="min-height:40px;font-size:.85em;"></textarea></td>
+              <td style="padding:4px 6px;text-align:center;"><select id="ka-conf-3" style="background:rgba(255,255,255,.08);color:white;border:1px solid rgba(255,255,255,.2);border-radius:4px;padding:4px 6px;width:100%;font-size:.95em;"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></td>
+              <td style="padding:4px 6px;"><textarea class="reflection-area" id="ka-test-3" rows="2" placeholder="Could it be tested?..." style="min-height:40px;font-size:.85em;"></textarea></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="margin-top:10px;background:rgba(255,255,255,.04);border-radius:6px;padding:8px 10px;">
+        <p style="font-size:.8em;color:rgba(255,255,255,.7);margin-bottom:5px;">📝 <strong style="color:white;">Reflection:</strong></p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:5px;">
+          <span style="font-size:.82em;white-space:nowrap;">Before today, I thought I knew</span>
+          <input type="text" id="ka-before" placeholder="_____ about African American men" style="flex:1;min-width:160px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:4px;padding:4px 8px;color:white;font-size:.82em;">
+          <span style="font-size:.82em;white-space:nowrap;">about African American men.</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:7px;">
+          <span style="font-size:.82em;white-space:nowrap;">After this activity, I realized that knowledge from</span>
+          <input type="text" id="ka-after" placeholder="_____ (source)" style="flex:1;min-width:140px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:4px;padding:4px 8px;color:white;font-size:.82em;">
+          <span style="font-size:.82em;white-space:nowrap;">shapes what I believe.</span>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button class="reflection-save" onclick="saveAudit()">💾 Save Audit</button>
+          <span class="reflection-saved" id="ka-saved">Audit saved!</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S6 WHY WE DO RESEARCH ═══ -->
+<div class="slide" id="s6">
+  <h2 class="slide-title">Why Do We "Do" Research?</h2>
+  <h3 class="sub-title">Social research as a science — and why it matters for social workers specifically</h3>
+  <div class="two-col" style="flex:1;overflow:auto;gap:12px;">
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <div class="card gold">
+        <h4 style="color:var(--gold);margin-bottom:8px;">Reasons We Do Research</h4>
+        <ul class="content-list">
+          <li>Curiosity — we want to understand the social world</li>
+          <li>We want to <strong>make the social world better</strong></li>
+          <li>It addresses problems "hard" sciences do not reach</li>
+          <li>Issues studied are often controversial and contested</li>
+          <li>To provide services that work and are cost-effective</li>
+          <li>To influence <strong>social policy and practice</strong></li>
+          <li>Required for and by funders — NIH, foundations, government</li>
+          <li>Enhances the profession's prestige and legitimacy</li>
+          <li>Necessary in academic careers</li>
+        </ul>
+      </div>
+      <div class="card" style="border-left:4px solid var(--teal);">
+        <h4 style="color:#7ee8d8;margin-bottom:6px;">Social Research Is a Science</h4>
+        <p style="font-size:.83em;line-height:1.55;"><strong>A method of inquiry with specific rules to follow.</strong> It is not just gathering opinions — it is systematic, replicable, and self-correcting. This rigor is what distinguishes research findings from personal belief or media narratives.</p>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <div class="card teal">
+        <h4 style="color:#7ee8d8;margin-bottom:8px;">Why Even Bother? — For Social Workers</h4>
+        <ul class="content-list">
+          <li><strong>Integrate research and practice:</strong> In service fields, few do research but everyone provides service — we need both</li>
+          <li>We need to know if services and programs actually work</li>
+          <li>We need to improve services based on evidence, not assumptions</li>
+          <li>Without research we rely on intuition, tradition, and authority — all of which can harm the people we serve</li>
+        </ul>
+      </div>
+      <div class="two-col" style="gap:8px;">
+        <div class="card" style="border-top:3px solid var(--gold);text-align:center;padding:12px;">
+          <div style="font-size:1.1em;margin-bottom:4px;">🔍</div>
+          <h4 style="color:var(--gold);font-size:.83em;margin-bottom:4px;">Pure Research</h4>
+          <p style="font-size:.77em;line-height:1.4;opacity:.8;">Builds knowledge for its own sake. <em>"How does racial stress affect cardiovascular health?"</em></p>
+        </div>
+        <div class="card teal" style="border-top:3px solid var(--teal);text-align:center;padding:12px;">
+          <div style="font-size:1.1em;margin-bottom:4px;">⚡</div>
+          <h4 style="color:#7ee8d8;font-size:.83em;margin-bottom:4px;">Applied Research</h4>
+          <p style="font-size:.77em;line-height:1.4;opacity:.8;">Solves real-world problems. <em>"What programs reduce depression in Black men?" ← YBMen Project</em></p>
+        </div>
+      </div>
+      <div class="note" style="font-size:.81em;">
+        <strong>Reflection:</strong> Think of 3 things you "know" about African American men and mental health. For each — what is the source? Authority? Media? Experience? Could it be tested with data?
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S7 THE RESEARCH METHOD ═══ -->
+<div class="slide" id="s7">
+  <h2 class="slide-title">The Research Method — What Is Data?</h2>
+  <h3 class="sub-title">Data is any systematic information collected to answer a research question</h3>
+  <div style="display:flex;flex-direction:column;gap:10px;flex:1;overflow:auto;">
+    <div class="card gold">
+      <h4 style="color:var(--gold);margin-bottom:6px;">Definition of Data</h4>
+      <p style="font-size:.85em;line-height:1.6;"><strong>Data is any systematic information collected to answer a research question.</strong> It can be words, numbers, images, or observations — as long as it was collected consistently and with intention. Without data, we are stuck with intuition, tradition, and authority — all sources that can be wrong. Data is how we challenge stereotypes with evidence.</p>
+    </div>
+    <div class="two-col" style="gap:12px;">
+      <div class="card" style="border-top:4px solid #3182CE;">
+        <h4 style="color:#63B3ED;margin-bottom:8px;">📊 Quantitative Data</h4>
+        <ul class="content-list">
+          <li>Numbers, scores, ratings, counts</li>
+          <li>Structured, pre-determined categories</li>
+          <li>Analyzed with statistical methods</li>
+          <li>Generalizable to larger populations</li>
+          <li><strong>Example:</strong> A survey score measuring depression across 500 Black college men — standardized scales, response rates, regression models</li>
+        </ul>
+        <div style="margin-top:8px;background:rgba(49,130,206,.1);border-radius:6px;padding:6px 8px;font-size:.78em;"><strong>Best for:</strong> How many? How often? What predicts?</div>
+      </div>
+      <div class="card teal">
+        <h4 style="color:#7ee8d8;margin-bottom:8px;">💬 Qualitative Data</h4>
+        <ul class="content-list">
+          <li>Words, stories, observations, images</li>
+          <li>Open-ended, emergent categories</li>
+          <li>Analyzed through interpretation and meaning-making</li>
+          <li>Deep, context-specific understanding</li>
+          <li><strong>Example:</strong> Interview quotes from 20 Black men about help-seeking — themes, narratives, lived experiences</li>
+        </ul>
+        <div style="margin-top:8px;background:rgba(42,123,111,.15);border-radius:6px;padding:6px 8px;font-size:.78em;"><strong>Best for:</strong> What does it mean? How do people experience? Why?</div>
+      </div>
+    </div>
+    <div class="note" style="font-size:.82em;">
+      <strong>Mixed Methods = QUAL + QUANT together.</strong> The YBMen Project: surveys establish scale (QUANT), interviews uncover meaning (QUAL). Each answers what the other cannot.
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S8 RESEARCH PROCESS CYCLE ═══ -->
+<div class="slide" id="s8">
+  <h2 class="slide-title">The Research Process — 5-Step Cycle</h2>
+  <h3 class="sub-title">Click each step to expand — YBMen Project as the running example</h3>
+  <div style="display:flex;flex-direction:column;gap:6px;flex:1;overflow:auto;">
+    <div class="theory-step" onclick="toggleStep(this)">
+      <div style="display:flex;align-items:center;gap:10px;font-weight:700;font-size:.9em;"><span style="color:var(--gold);font-size:1.1em;">01</span> Identify a Problem</div>
+      <div class="detail">What is the issue? A gap in knowledge, a real-world problem, or a community need.<br><br><strong>YBMen:</strong> African American men have high rates of depression but very low rates of help-seeking. This gap — the disconnect between need and access — became the research problem.</div>
+    </div>
+    <div class="theory-step" onclick="toggleStep(this)">
+      <div style="display:flex;align-items:center;gap:10px;font-weight:700;font-size:.9em;"><span style="color:var(--gold);font-size:1.1em;">02</span> Form a Research Question</div>
+      <div class="detail">Make it researchable — specific, answerable with data, and meaningful to the community it concerns.<br><br><strong>YBMen:</strong> <em>"What factors influence mental health help-seeking among African American college men?"</em> — precise, answerable, and non-deficit-framed.</div>
+    </div>
+    <div class="theory-step" onclick="toggleStep(this)">
+      <div style="display:flex;align-items:center;gap:10px;font-weight:700;font-size:.9em;"><span style="color:var(--gold);font-size:1.1em;">03</span> Develop a Plan</div>
+      <div class="detail">How will you study it? Choose your design (qualitative, quantitative, or mixed), your sample, your methods, and your analysis approach. Your paradigm shapes all of these choices.<br><br><strong>YBMen:</strong> Semi-structured interviews with 20 Black college men + a survey of 300. Interviews reveal WHY; surveys establish SCALE.</div>
+    </div>
+    <div class="theory-step" onclick="toggleStep(this)">
+      <div style="display:flex;align-items:center;gap:10px;font-weight:700;font-size:.9em;"><span style="color:var(--gold);font-size:1.1em;">04</span> Gather Data</div>
+      <div class="detail">Collect information systematically through interviews, surveys, observations, or existing datasets. Every participant goes through the same process so data is comparable.<br><br><strong>YBMen:</strong> Interviews at multiple universities; survey administered online. Standardized protocols ensure differences reflect real participant differences — not data collection variation.</div>
+    </div>
+    <div class="theory-step" onclick="toggleStep(this)">
+      <div style="display:flex;align-items:center;gap:10px;font-weight:700;font-size:.9em;"><span style="color:var(--gold);font-size:1.1em;">05</span> Draw Conclusions</div>
+      <div class="detail">What does the data tell you? Analyze, interpret, and communicate findings — then ask: what new questions does this raise? Research is a cycle, not a finish line.<br><br><strong>YBMen:</strong> Peer support and racial identity emerged as key protective factors — leading directly to the next study on culturally responsive interventions. One answer opens three new questions.</div>
+    </div>
+    <div class="note" style="font-size:.82em;margin-top:2px;">
+      <strong>It is a cycle, not a line:</strong> Step 5 feeds back into Step 1. Each study raises new questions, refines frameworks, and deepens collective understanding. This is how knowledge accumulates.
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S9 KNOWLEDGE-LEVEL CONTINUUM + 4 PURPOSES ═══ -->
+<div class="slide" id="s9">
+  <h2 class="slide-title">The Knowledge-Level Continuum &amp; 4 Research Purposes</h2>
+  <h3 class="sub-title">Where your study sits on this continuum shapes your entire design</h3>
+  <div style="display:flex;flex-direction:column;gap:8px;flex:1;overflow:auto;">
+    <div style="display:flex;align-items:stretch;gap:0;margin-bottom:2px;">
+      <div style="flex:1;background:rgba(49,130,206,.2);border-radius:8px 0 0 8px;padding:8px 10px;text-align:center;">
+        <div style="font-size:.7em;font-weight:700;color:#63B3ED;letter-spacing:.05em;margin-bottom:2px;">EXPLORE</div>
+        <div style="font-size:.73em;opacity:.7;">Little is known</div>
+      </div>
+      <div style="width:0;height:0;border-top:18px solid transparent;border-bottom:18px solid transparent;border-left:12px solid rgba(49,130,206,.2);margin-top:auto;margin-bottom:auto;"></div>
+      <div style="flex:1;background:rgba(42,123,111,.2);padding:8px 10px;text-align:center;">
+        <div style="font-size:.7em;font-weight:700;color:#7ee8d8;letter-spacing:.05em;margin-bottom:2px;">DESCRIBE</div>
+        <div style="font-size:.73em;opacity:.7;">Some is known</div>
+      </div>
+      <div style="width:0;height:0;border-top:18px solid transparent;border-bottom:18px solid transparent;border-left:12px solid rgba(42,123,111,.2);margin-top:auto;margin-bottom:auto;"></div>
+      <div style="flex:1;background:rgba(201,168,76,.15);padding:8px 10px;text-align:center;">
+        <div style="font-size:.7em;font-weight:700;color:var(--gold);letter-spacing:.05em;margin-bottom:2px;">EXPLAIN</div>
+        <div style="font-size:.73em;opacity:.7;">Patterns exist</div>
+      </div>
+      <div style="width:0;height:0;border-top:18px solid transparent;border-bottom:18px solid transparent;border-left:12px solid rgba(201,168,76,.15);margin-top:auto;margin-bottom:auto;"></div>
+      <div style="flex:1;background:rgba(107,70,193,.2);border-radius:0 8px 8px 0;padding:8px 10px;text-align:center;">
+        <div style="font-size:.7em;font-weight:700;color:#c4b5fd;letter-spacing:.05em;margin-bottom:2px;">EVALUATE</div>
+        <div style="font-size:.73em;opacity:.7;">Program tested</div>
+      </div>
+    </div>
+    <div class="two-col" style="gap:8px;">
+      <div class="card" style="border-left:4px solid #3182CE;">
+        <h4 style="color:#63B3ED;margin-bottom:5px;">🔍 Exploratory</h4>
+        <p style="font-size:.81em;line-height:1.45;margin-bottom:4px;">Used when a problem is new or poorly understood. Uncovers baseline patterns. Tests whether a larger study is viable.</p>
+        <div style="font-size:.77em;background:rgba(49,130,206,.1);border-radius:4px;padding:4px 6px;"><strong>Best for:</strong> QUAL methods<br><em>"What does help-seeking mean to young Black men?"</em></div>
+      </div>
+      <div class="card teal">
+        <h4 style="color:#7ee8d8;margin-bottom:5px;">📋 Descriptive</h4>
+        <p style="font-size:.81em;line-height:1.45;margin-bottom:4px;">Paints an accurate, detailed picture of a situation without manipulating variables.</p>
+        <div style="font-size:.77em;background:rgba(42,123,111,.15);border-radius:4px;padding:4px 6px;"><strong>Best for:</strong> QUAL + QUANT<br><em>"How many African American men report depressive symptoms?"</em></div>
+      </div>
+      <div class="card gold">
+        <h4 style="color:var(--gold);margin-bottom:5px;">🔗 Explanatory</h4>
+        <p style="font-size:.81em;line-height:1.45;margin-bottom:4px;">Establishes cause-and-effect relationships. Moves beyond description to explain WHY.</p>
+        <div style="font-size:.77em;background:rgba(201,168,76,.1);border-radius:4px;padding:4px 6px;"><strong>Best for:</strong> QUANT methods<br><em>"What predicts help-seeking among Black college men?"</em></div>
+      </div>
+      <div class="card purple">
+        <h4 style="color:#c4b5fd;margin-bottom:5px;">✅ Evaluative</h4>
+        <p style="font-size:.81em;line-height:1.45;margin-bottom:4px;">Assesses the real-world impact or effectiveness of a program, policy, or intervention.</p>
+        <div style="font-size:.77em;background:rgba(107,70,193,.1);border-radius:4px;padding:4px 6px;"><strong>Best for:</strong> Mixed methods<br><em>"Did the YBMen intervention reduce depression at 6 months?"</em></div>
+      </div>
+    </div>
+    <div class="note" style="font-size:.8em;background:rgba(49,130,206,.12);border-left:4px solid #63B3ED;margin-bottom:6px;">
+      <strong style="color:#63B3ED;">Why Social Science Prioritizes Exploratory, Descriptive &amp; Explanatory</strong><br>
+      Social phenomena are complex, contested, and shaped by history — we rarely start with enough knowledge to evaluate. <strong>Exploratory</strong> research builds foundational understanding of understudied communities (e.g., Black men's help-seeking). <strong>Descriptive</strong> documents what is actually happening before interventions exist. <strong>Explanatory</strong> uncovers the mechanisms of inequality and experience. <em>Evaluative</em> research, while important, requires well-developed theories and proven programs — it comes after the groundwork is laid. In social work research, jumping to evaluation too soon risks measuring the wrong thing or harming the people you intend to serve.
+    </div>
+    <div style="display:flex;gap:10px;align-items:flex-start;">
+      <div style="flex:1;font-size:.8em;color:rgba(255,255,255,.65);">✏️ Name a research question about Black men. What level of the continuum is it on — and why? What is the best method?</div>
+      <div style="flex:2;display:flex;flex-direction:column;gap:4px;">
+        <textarea class="reflection-area" id="kl-ref" rows="2" placeholder="My question is... It is at the ___ level because... The best method would be..."></textarea>
+        <div style="display:flex;gap:6px;">
+          <button class="reflection-save" onclick="saveReflection('kl-ref','kl-saved')">💾 Save</button>
+          <span class="reflection-saved" id="kl-saved">Saved!</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide" id="s10">
+  <h2 class="slide-title">What Is a Paradigm?</h2>
+  <h3 class="sub-title">The invisible blueprint behind every research decision you make</h3>
+  <div class="two-col" style="margin-bottom:12px;">
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div class="card gold">
+        <h4 style="color:var(--gold);margin-bottom:6px;">Definition (Mertens, 2023)</h4>
+        <p style="font-size:.86em;line-height:1.6;">A paradigm is a <strong>worldview</strong> — a set of philosophical assumptions that guide how researchers think about the nature of reality, knowledge, values, and the appropriate methods for studying the world.</p>
+      </div>
+      <div class="card">
+        <h4 style="color:var(--gold);margin-bottom:6px;">Another way to think about it...</h4>
+        <p style="font-size:.86em;line-height:1.6;">A paradigm is like the operating system running under every research decision. You may not see it, but it determines what questions you think are worth asking, what counts as valid evidence, and what you believe research is <em>for</em>.</p>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div class="card teal">
+        <h4 style="color:#7ee8d8;margin-bottom:8px;">Four Core Questions Every Paradigm Answers:</h4>
+        <table class="table-grid">
+          <tr><td style="color:var(--gold);font-weight:700;padding-right:10px;">Axiology</td><td>What role should values play? What is ethical?</td></tr>
+          <tr><td style="color:var(--gold);font-weight:700;padding-right:10px;">Ontology</td><td>What is the nature of reality? Does one reality exist?</td></tr>
+          <tr><td style="color:var(--gold);font-weight:700;padding-right:10px;">Epistemology</td><td>How do we know what we know? Researcher-participant relationship?</td></tr>
+          <tr><td style="color:var(--gold);font-weight:700;padding-right:10px;">Methodology</td><td>What methods follow logically from these beliefs?</td></tr>
+        </table>
+      </div>
+      <div class="note">
+        <strong>Why does this matter for Black men's research?</strong><br>
+        If you believe reality is objective and measurable (Post-Positivist), you'll use surveys. If you believe reality is shaped by power and oppression (Transformative), you'll center community voices and aim for change. <em>Your paradigm determines whose knowledge counts.</em>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S5 FOUR DIMENSIONS FLIP CARDS ═══ -->
+<div class="slide" id="s11">
+  <h2 class="slide-title">The Four Dimensions — Click to Flip</h2>
+  <h3 class="sub-title">Every paradigm answers these four questions differently. Tap each card to see the definition + what to ask yourself.</h3>
+  <div class="two-col" style="gap:14px;flex:1;">
+    <div class="flip-card" onclick="flipCard(this)">
+      <div class="flip-inner">
+        <div class="flip-front"><h4>⚖️ AXIOLOGY</h4><p style="font-size:.83em;opacity:.75;">Click to flip — What is this?</p></div>
+        <div class="flip-back">
+          <h4>⚖️ AXIOLOGY — The Ethics &amp; Values Dimension</h4>
+          <p style="font-size:.83em;margin-bottom:6px;"><strong>Definition:</strong> The study of values and ethics in research. What role should the researcher's values play? Who benefits from the research? What is the researcher's responsibility to the community?</p>
+          <p style="font-size:.8em;opacity:.8;"><strong>Ask yourself:</strong> Am I willing to take a stand against injustice in my research? Whose values shape what I count as "important"?</p>
+        </div>
+      </div>
+    </div>
+    <div class="flip-card" onclick="flipCard(this)">
+      <div class="flip-inner">
+        <div class="flip-front"><h4>🌍 ONTOLOGY</h4><p style="font-size:.83em;opacity:.75;">Click to flip — What is this?</p></div>
+        <div class="flip-back">
+          <h4>🌍 ONTOLOGY — The Reality Dimension</h4>
+          <p style="font-size:.83em;margin-bottom:6px;"><strong>Definition:</strong> The philosophical study of the nature of reality. Is there one reality "out there" that research can objectively measure? Or are realities multiple, constructed, and shaped by culture, power, and lived experience?</p>
+          <p style="font-size:.8em;opacity:.8;"><strong>Ask yourself:</strong> Is the "experience of being a Black man on campus" a single, measurable fact — or does it depend on context, history, and who's telling the story?</p>
+        </div>
+      </div>
+    </div>
+    <div class="flip-card" onclick="flipCard(this)">
+      <div class="flip-inner">
+        <div class="flip-front"><h4>🧠 EPISTEMOLOGY</h4><p style="font-size:.83em;opacity:.75;">Click to flip — What is this?</p></div>
+        <div class="flip-back">
+          <h4>🧠 EPISTEMOLOGY — The Knowledge Dimension</h4>
+          <p style="font-size:.83em;margin-bottom:6px;"><strong>Definition:</strong> The study of how we know what we know. What is the relationship between the researcher and the participants? Is knowledge produced by an objective expert, or co-constructed through relationships?</p>
+          <p style="font-size:.8em;opacity:.8;"><strong>Ask yourself:</strong> Am I the expert who studies Black men — or do Black men hold knowledge about their own lives that I need to learn <em>from</em>?</p>
+        </div>
+      </div>
+    </div>
+    <div class="flip-card" onclick="flipCard(this)">
+      <div class="flip-inner">
+        <div class="flip-front"><h4>🔬 METHODOLOGY</h4><p style="font-size:.83em;opacity:.75;">Click to flip — What is this?</p></div>
+        <div class="flip-back">
+          <h4>🔬 METHODOLOGY — The "How" Dimension</h4>
+          <p style="font-size:.83em;margin-bottom:6px;"><strong>Definition:</strong> The philosophical lens guiding your overall research approach — not just the methods (tools) you use, but the logic connecting your worldview to your design. Your methodology must align with your axiology, ontology, and epistemology.</p>
+          <p style="font-size:.8em;opacity:.8;"><strong>Ask yourself:</strong> Does my method match what I believe about reality and knowledge? A mismatch here undermines the entire study.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="note" style="margin-top:10px;font-size:.82em;">
+    Remember the Five Floors: <strong>Epistemology → Theoretical Perspective → Methodology → Methods → Data</strong>. The paradigm sits beneath it all and holds everything up.
+  </div>
+</div>
+
+<!-- ═══ S6 FIVE PARADIGMS OVERVIEW ═══ -->
+<div class="slide" id="s12">
+  <h2 class="slide-title">Five Paradigms — Overview</h2>
+  <h3 class="sub-title">Mertens (2023) — Click each to explore</h3>
+  <div style="display:flex;flex-direction:column;gap:8px;flex:1;overflow:auto;">
+    <div class="card" style="border-left:4px solid #3182CE;cursor:pointer;" onclick="goTo(13)">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="background:#3182CE;border-radius:6px;padding:4px 10px;font-size:.75em;font-weight:700;white-space:nowrap;">POST-POSITIVIST</div>
+        <p style="font-size:.85em;">One measurable reality. Objective researcher. QUANT-dominant. Controls variables. <em style="opacity:.65;">Think: clinical trials, predictive surveys.</em></p>
+        <span style="margin-left:auto;color:var(--gold);font-size:.8em;">Explore →</span>
+      </div>
+    </div>
+    <div class="card teal" style="cursor:pointer;" onclick="goTo(14)">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="background:var(--teal);border-radius:6px;padding:4px 10px;font-size:.75em;font-weight:700;white-space:nowrap;">CONSTRUCTIVIST</div>
+        <p style="font-size:.85em;">Multiple subjective realities. Knowledge co-created with participants. QUAL-dominant. Context is everything. <em style="opacity:.65;">Think: phenomenology, grounded theory.</em></p>
+        <span style="margin-left:auto;color:var(--gold);font-size:.8em;">Explore →</span>
+      </div>
+    </div>
+    <div class="card gold" style="cursor:pointer;" onclick="goTo(15)">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="background:rgba(201,168,76,.7);color:#2a1800;border-radius:6px;padding:4px 10px;font-size:.75em;font-weight:700;white-space:nowrap;">PRAGMATIC</div>
+        <p style="font-size:.85em;">What works? Values guide the question. Mix methods to answer it best. QUANT + QUAL as needed. <em style="opacity:.65;">Think: program evaluation, policy research.</em></p>
+        <span style="margin-left:auto;color:var(--gold);font-size:.8em;">Explore →</span>
+      </div>
+    </div>
+    <div class="card purple" style="cursor:pointer;" onclick="goTo(16)">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="background:var(--purple);border-radius:6px;padding:4px 10px;font-size:.75em;font-weight:700;white-space:nowrap;">TRANSFORMATIVE</div>
+        <p style="font-size:.85em;">Research must challenge oppression and advance justice. Lived experience is knowledge. Community-centered. <em style="opacity:.65;">Think: community-based participatory research, BLM studies.</em></p>
+        <span style="margin-left:auto;color:var(--gold);font-size:.8em;">Explore →</span>
+      </div>
+    </div>
+    <div class="card" style="border-left:4px solid #276749;cursor:pointer;" onclick="goTo(17)">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="background:#276749;border-radius:6px;padding:4px 10px;font-size:.75em;font-weight:700;white-space:nowrap;">INDIGENOUS</div>
+        <p style="font-size:.85em;">Relationality, spirituality, decolonization. Community plays a central role. Knowledge resists colonial/Western domination. <em style="opacity:.65;">Think: Indigenous health research, oral tradition as data.</em></p>
+        <span style="margin-left:auto;color:var(--gold);font-size:.8em;">Explore →</span>
+      </div>
+    </div>
+    <div class="note" style="font-size:.82em;">Use the navigation to explore each paradigm in depth — each slide shows all four dimensions (Axiology, Ontology, Epistemology, Methodology) and an example study relevant to Black men's research.</div>
+  </div>
+</div>
+
+<!-- ═══ S7 POST-POSITIVIST ═══ -->
+<div class="slide" id="s13">
+  <h2 class="slide-title" style="color:#63B3ED;">Post-Positivist Paradigm</h2>
+  <h3 class="sub-title">Mertens (2023), Table 2.1 — The "measure it" worldview</h3>
+  <div class="two-col" style="flex:1;overflow:auto;">
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <div class="card" style="border-left:4px solid #3182CE;">
+        <h4 style="color:#63B3ED;margin-bottom:5px;">⚖️ Axiology</h4>
+        <p style="font-size:.83em;line-height:1.5;">Adhere to institutional review guidelines — informed consent, minimizing harm, equal opportunity to participate and benefit.</p>
+      </div>
+      <div class="card" style="border-left:4px solid #3182CE;">
+        <h4 style="color:#63B3ED;margin-bottom:5px;">🌍 Ontology</h4>
+        <p style="font-size:.83em;line-height:1.5;">There IS a reality that exists and can be measured — albeit imperfectly, within a specified level of probability.</p>
+      </div>
+      <div class="card" style="border-left:4px solid #3182CE;">
+        <h4 style="color:#63B3ED;margin-bottom:5px;">🧠 Epistemology</h4>
+        <p style="font-size:.83em;line-height:1.5;">The researcher should be objective and not allow personal biases to influence findings. The researcher is the expert; knowledge from experts is highly valued.</p>
+      </div>
+      <div class="card" style="border-left:4px solid #3182CE;">
+        <h4 style="color:#63B3ED;margin-bottom:5px;">🔬 Methodology</h4>
+        <p style="font-size:.83em;line-height:1.5;">Quantitative methods dominate; qualitative can be supplemental. Work is decontextualized to control for extraneous variables.</p>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div class="card gold">
+        <h4 style="color:var(--gold);margin-bottom:8px;">📄 Example Study — Boyd et al. (2025)</h4>
+        <p style="font-size:.82em;line-height:1.55;margin-bottom:6px;"><em>Authenticity, Racial Discrimination, Depression, and Suicidal Ideation Among Young Black Men (AJPH, 2025)</em></p>
+        <ul class="content-list">
+          <li><strong>Sample:</strong> 350 Black men aged 18–24 (online survey, 2024)</li>
+          <li><strong>Method:</strong> Validated self-report questionnaires — depression scale, suicidal ideation, racial discrimination, authenticity</li>
+          <li><strong>Finding:</strong> Perceived authenticity significantly reduced suicidal ideation (β = −0.24, p &lt;.001) and depressive symptoms (β = −0.22, p &lt;.001)</li>
+          <li><strong>Paradigm fit:</strong> Measures a reality (mental health outcomes), uses statistical probability, researcher stays objective and dispassionate</li>
+        </ul>
+      </div>
+      <div class="note" style="font-size:.82em;">
+        <strong>⚠️ Critical Lens:</strong> A Post-Positivist study CAN produce important findings about Black men's mental health. But what does it miss? Does measuring "authenticity" on a scale fully capture what it means to be your authentic Black self in a racist society?
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S8 CONSTRUCTIVIST ═══ -->
+<div class="slide" id="s14">
+  <h2 class="slide-title" style="color:#7ee8d8;">Constructivist Paradigm</h2>
+  <h3 class="sub-title">Mertens (2023), Table 2.2 — The "co-create meaning" worldview</h3>
+  <div class="two-col" style="flex:1;overflow:auto;">
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <div class="card teal">
+        <h4 style="color:#7ee8d8;margin-bottom:5px;">⚖️ Axiology</h4>
+        <p style="font-size:.83em;line-height:1.5;">Comply with ethical criteria AND provide balanced representation of views, give participants the opportunity to have their voices heard, and build genuine rapport.</p>
+      </div>
+      <div class="card teal">
+        <h4 style="color:#7ee8d8;margin-bottom:5px;">🌍 Ontology</h4>
+        <p style="font-size:.83em;line-height:1.5;">Reality is multiple and socially constructed. There is no single "truth" — there are multiple realities shaped by context, culture, and lived experience.</p>
+      </div>
+      <div class="card teal">
+        <h4 style="color:#7ee8d8;margin-bottom:5px;">🧠 Epistemology</h4>
+        <p style="font-size:.83em;line-height:1.5;">Researchers and participants need an interactive link to co-construct realities. Findings are co-created. Multiple values influence what counts as understanding.</p>
+      </div>
+      <div class="card teal">
+        <h4 style="color:#7ee8d8;margin-bottom:5px;">🔬 Methodology</h4>
+        <p style="font-size:.83em;line-height:1.5;">QUAL methods dominant (interviews, observation, focus groups). Contextual variables are essential. QUANT can supplement to elaborate or clarify.</p>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div class="card gold">
+        <h4 style="color:var(--gold);margin-bottom:8px;">📄 Example — Rogers et al. (2014)</h4>
+        <p style="font-size:.82em;line-height:1.55;margin-bottom:6px;"><em>Racial and Gender Identity Among Black Adolescent Males: An Intersectionality Approach (Child Development, 2014)</em></p>
+        <ul class="content-list">
+          <li>Explores how Black adolescent males construct meaning around their intersecting racial and gender identities</li>
+          <li>Uses in-depth qualitative methods to surface participants' own narratives</li>
+          <li>Reality of "what it means to be a Black male" is treated as multiple, contextual, and co-constructed</li>
+          <li><strong>Paradigm fit:</strong> Multiple realities, researcher as co-constructor, qualitative dominant</li>
+        </ul>
+      </div>
+      <div class="note" style="font-size:.82em;">
+        <strong>Key Constructivist Insight:</strong> "Reality is subjective, consisting of narratives or meanings constructed/co-constructed by individuals and others within a specific social context" (Hesse-Biber et al., 2015). Black men's experiences of racism are not a single, measurable variable — they are lived, layered, and contextual.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S9 PRAGMATIC ═══ -->
+<div class="slide" id="s15">
+  <h2 class="slide-title" style="color:var(--gold);">Pragmatic Paradigm</h2>
+  <h3 class="sub-title">Mertens (2023), Table 2.3 — The "what works?" worldview</h3>
+  <div class="two-col" style="flex:1;overflow:auto;">
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <div class="card gold">
+        <h4 style="color:var(--gold);margin-bottom:5px;">⚖️ Axiology</h4>
+        <p style="font-size:.83em;line-height:1.5;">The researcher's values guide the selection of the research topic and questions in order to fulfill the purpose of the research and make the world a better place (Dewey).</p>
+      </div>
+      <div class="card gold">
+        <h4 style="color:var(--gold);margin-bottom:5px;">🌍 Ontology</h4>
+        <p style="font-size:.83em;line-height:1.5;">There is a single reality that can be experienced differently by different individuals. The singular reality is acknowledged, but individual variation in experience matters.</p>
+      </div>
+      <div class="card gold">
+        <h4 style="color:var(--gold);margin-bottom:5px;">🧠 Epistemology</h4>
+        <p style="font-size:.83em;line-height:1.5;">Relationships are developed in ways the researcher deems appropriate for each study. Be as objective as possible, but knowledge claims must rely on empirical data.</p>
+      </div>
+      <div class="card gold">
+        <h4 style="color:var(--gold);margin-bottom:5px;">🔬 Methodology</h4>
+        <p style="font-size:.83em;line-height:1.5;">Use mixed methods to answer questions that are <em>best answered</em> using those methods. Method follows from the research question, not from ideology.</p>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div class="card">
+        <h4 style="color:var(--gold);margin-bottom:8px;">📄 The YBMen Project (Watkins, Michigan)</h4>
+        <ul class="content-list">
+          <li>Research question: What factors influence mental health help-seeking among African American college men?</li>
+          <li>Mixed: surveys (QUANT breadth) + interviews (QUAL depth) — the question determines the method</li>
+          <li>Goal: produce findings that improve practice and policy for Black men</li>
+          <li><strong>Paradigm fit:</strong> What works best to answer this? Use both. Values drive the question.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4 style="color:var(--gold);margin-bottom:8px;">📄 Phinney &amp; Ong (2007)</h4>
+        <p style="font-size:.82em;line-height:1.5;">Conceptualization and measurement of ethnic identity — uses both quantitative scales and qualitative interpretation to build the most complete picture of identity development. Pragmatic: use what answers the question best.</p>
+      </div>
+      <div class="note" style="font-size:.82em;">
+        <strong>Pragmatic Trap:</strong> "What works" can sometimes erase the question of <em>for whom</em> and <em>for what purpose</em>. Pragmatism is powerful, but pair it with an explicit commitment to justice.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S10 TRANSFORMATIVE ═══ -->
+<div class="slide" id="s16">
+  <h2 class="slide-title" style="color:#c4b5fd;">Transformative Paradigm</h2>
+  <h3 class="sub-title">Mertens (2023), Table 2.4 — The "research for justice" worldview</h3>
+  <div class="two-col" style="flex:1;overflow:auto;">
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <div class="card purple">
+        <h4 style="color:#c4b5fd;margin-bottom:5px;">⚖️ Axiology</h4>
+        <p style="font-size:.83em;line-height:1.5;">Research must be structured to address issues of discrimination and oppression and to lead to increased social, economic, and environmental <strong>justice</strong>.</p>
+      </div>
+      <div class="card purple">
+        <h4 style="color:#c4b5fd;margin-bottom:5px;">🌍 Ontology</h4>
+        <p style="font-size:.83em;line-height:1.5;">Realities come from different positionalities. Some versions of reality sustain oppression; others have the potential to lead to increased justice. Multiple realities must be heard.</p>
+      </div>
+      <div class="card purple">
+        <h4 style="color:#c4b5fd;margin-bottom:5px;">🧠 Epistemology</h4>
+        <p style="font-size:.83em;line-height:1.5;">Relationships must include the full range of people impacted — especially those <em>traditionally excluded</em>. Lived experience is valued as knowledge. Power inequities must be consciously addressed.</p>
+      </div>
+      <div class="card purple">
+        <h4 style="color:#c4b5fd;margin-bottom:5px;">🔬 Methodology</h4>
+        <p style="font-size:.83em;line-height:1.5;">Mixed methods generally needed to capture the complexity of the context, understand the need for action, and develop culturally responsive interventions that support increased justice.</p>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div class="card" style="border-left:4px solid var(--purple);">
+        <h4 style="color:#c4b5fd;margin-bottom:8px;">📄 Cross et al. (2022) — Nigrescence &amp; Black Lives Matter</h4>
+        <p style="font-size:.82em;line-height:1.55;margin-bottom:6px;"><em>Black Lives Matter and Nigrescence Theory: When Police Violence Triggers an Encounter (J. Black Psychology, 2022)</em></p>
+        <ul class="content-list">
+          <li>Applies Nigrescence theory to understand how witnessing George Floyd's murder functioned as a collective Encounter event</li>
+          <li>Foregrounds oppression (police violence) as the research context</li>
+          <li>Centers Black men's psychological responses as legitimate knowledge</li>
+          <li><strong>Paradigm fit:</strong> Research exists to name and challenge injustice; lived experience drives the framework</li>
+        </ul>
+      </div>
+      <div class="card" style="border-left:4px solid var(--purple);">
+        <h4 style="color:#c4b5fd;margin-bottom:8px;">📄 Butler-Barnes (2018) — Racial Socialization</h4>
+        <p style="font-size:.82em;line-height:1.5;">Study of how school-based racial socialization shapes Black adolescents' experiences — centers community knowledge, addresses structural racism, aims to inform policy changes that protect Black youth.</p>
+      </div>
+      <div class="note" style="font-size:.82em;">
+        <strong>Core Transformative Principle:</strong> <em>Reciprocity</em> — research must give back to the community it studies. Findings should be accessible, actionable, and shared back with participants.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S11 INDIGENOUS ═══ -->
+<div class="slide" id="s17">
+  <h2 class="slide-title" style="color:#68D391;">Indigenous Paradigm</h2>
+  <h3 class="sub-title">Mertens (2023), Table 2.5 — Chilisa (2020) — The "relationality &amp; decolonization" worldview</h3>
+  <div class="two-col" style="flex:1;overflow:auto;">
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <div class="card" style="border-left:4px solid #276749;">
+        <h4 style="color:#68D391;margin-bottom:5px;">⚖️ Axiology</h4>
+        <p style="font-size:.83em;line-height:1.5;">Ethics include: <strong>relationality, responsibility, respect, reverence, reciprocity, reflexivity, responsiveness, and decolonization</strong>. Research must address inequities and ensure equitable distribution of rewards. All things share interconnectedness.</p>
+      </div>
+      <div class="card" style="border-left:4px solid #276749;">
+        <h4 style="color:#68D391;margin-bottom:5px;">🌍 Ontology</h4>
+        <p style="font-size:.83em;line-height:1.5;">Multiple constructed realities grounded in material, social, AND spiritual contexts. Acknowledges relational existence — the interconnectedness of living and non-living.</p>
+      </div>
+      <div class="card" style="border-left:4px solid #276749;">
+        <h4 style="color:#68D391;margin-bottom:5px;">🧠 Epistemology</h4>
+        <p style="font-size:.83em;line-height:1.5;">Knowledge is subjective, objective, relational, and inclusive of spirituality and vision. Indigenization of knowledge is central. Community plays an essential role. Resist colonial/Western domination.</p>
+      </div>
+      <div class="card" style="border-left:4px solid #276749;">
+        <h4 style="color:#68D391;margin-bottom:5px;">🔬 Methodology</h4>
+        <p style="font-size:.83em;line-height:1.5;">Transformative participatory lens. Mix Indigenous qualitative and quantitative methods WITH Western quantitative and qualitative methods.</p>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div class="card gold">
+        <h4 style="color:var(--gold);margin-bottom:8px;">Connection to Black Men's Research</h4>
+        <p style="font-size:.83em;line-height:1.55;margin-bottom:8px;">The Indigenous paradigm overlaps with the Transformative paradigm in its commitment to challenging oppression. For research with African American men, it raises powerful additional questions:</p>
+        <ul class="content-list">
+          <li>What African knowledge systems, oral traditions, and spiritual frameworks shape Black men's identities and coping?</li>
+          <li>How does research on Black men perpetuate colonial frameworks — e.g., measuring Black men against white norms?</li>
+          <li>What does it mean to "decolonize" the measurement of mental health in Black communities?</li>
+        </ul>
+      </div>
+      <div class="note" style="font-size:.82em;">
+        <strong>Porous Boundaries:</strong> The Transformative and Indigenous paradigms share common ground — both resist oppression, center marginalized knowledge, and demand that research be of service to community. Research on Black men benefits from thinking across both.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S12 ACTIVITY 1 — PARADIGM MATCH ═══ -->
+<div class="slide" id="s18">
+  <h2 class="slide-title">✏️ Activity 1 — Paradigm Match</h2>
+  <h3 class="sub-title">Drag each study description to the paradigm you think best fits it — then check your reasoning.</h3>
+  <div class="two-col" style="flex:1;gap:14px;overflow:auto;">
+    <div>
+      <p style="font-size:.8em;color:var(--gold);font-weight:700;margin-bottom:8px;">📋 Study Descriptions (drag from here)</p>
+      <div id="pm-items">
+        <div class="drag-item" draggable="true" data-answer="trans" id="pm1" ondragstart="pmDrag(event)">A researcher partners with a Black men's fraternity to co-design a mental health program, centering members' lived experiences and returning findings directly to the community.</div>
+        <div class="drag-item" draggable="true" data-answer="post" id="pm2" ondragstart="pmDrag(event)">A team administers a validated 20-item depression scale to 800 Black college men at 10 universities to establish national prevalence rates.</div>
+        <div class="drag-item" draggable="true" data-answer="con" id="pm3" ondragstart="pmDrag(event)">A researcher conducts 3-hour life-history interviews with 8 Black men to understand how they construct the meaning of "strength" and "help-seeking."</div>
+        <div class="drag-item" draggable="true" data-answer="prag" id="pm4" ondragstart="pmDrag(event)">A team uses both surveys AND focus groups to evaluate a campus mental health intervention — choosing methods based purely on what best answers "did it work?"</div>
+      </div>
+    </div>
+    <div>
+      <p style="font-size:.8em;color:var(--gold);font-weight:700;margin-bottom:8px;">🎯 Drop into the correct paradigm</p>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div>
+          <div style="font-size:.75em;color:#63B3ED;font-weight:700;margin-bottom:3px;">POST-POSITIVIST</div>
+          <div class="drop-zone" id="dz-post" ondragover="pmOver(event)" ondrop="pmDrop(event,'post')"></div>
+        </div>
+        <div>
+          <div style="font-size:.75em;color:#7ee8d8;font-weight:700;margin-bottom:3px;">CONSTRUCTIVIST</div>
+          <div class="drop-zone" id="dz-con" ondragover="pmOver(event)" ondrop="pmDrop(event,'con')"></div>
+        </div>
+        <div>
+          <div style="font-size:.75em;color:var(--gold);font-weight:700;margin-bottom:3px;">PRAGMATIC</div>
+          <div class="drop-zone" id="dz-prag" ondragover="pmOver(event)" ondrop="pmDrop(event,'prag')"></div>
+        </div>
+        <div>
+          <div style="font-size:.75em;color:#c4b5fd;font-weight:700;margin-bottom:3px;">TRANSFORMATIVE</div>
+          <div class="drop-zone" id="dz-trans" ondragover="pmOver(event)" ondrop="pmDrop(event,'trans')"></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:10px;">
+        <button class="reflection-save" onclick="checkPM()">✓ Check Answers</button>
+        <button class="reset-btn" onclick="resetPM()">↺ Reset</button>
+      </div>
+      <div id="pm-feedback" style="display:none;margin-top:8px;font-size:.82em;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S13 SECTION BREAK — THEORY ═══ -->
+<div class="slide slide-section" id="s19">
+  <div class="big-number">02</div>
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:20px;">
+    <div style="font-size:.8em;letter-spacing:.1em;opacity:.5;margin-bottom:10px;">SECTION TWO</div>
+    <h2 class="slide-title" style="font-size:2.2em;">Theory</h2>
+    <p class="sub-title" style="font-size:1em;max-width:500px;">Not a bible. Not a cage. A living, breathing instrument — one that should be shaped by the communities and histories it seeks to serve.</p>
+    <div style="margin-top:20px;max-width:500px;">
+      <p style="font-size:.85em;opacity:.7;font-style:italic;">"Theory is a living, breathing instrument — one that must be shaped by the communities and histories it seeks to serve."</p>
+      <p style="font-size:.75em;opacity:.5;margin-top:4px;">— Mixed Methods Research Crash Course, Week 1</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S14 WHAT IS THEORY ═══ -->
+<div class="slide" id="s20">
+  <h2 class="slide-title">What IS Theory?</h2>
+  <h3 class="sub-title">Definitions from the field — and why theory matters for social work research</h3>
+  <div style="display:flex;flex-direction:column;gap:10px;flex:1;overflow:auto;">
+    <div class="two-col">
+      <div class="card gold">
+        <h4 style="color:var(--gold);margin-bottom:8px;">📌 Working Definition</h4>
+        <p style="font-size:.85em;line-height:1.6;">Theory is a <strong>systematic, organized set of interrelated ideas, constructs, and propositions</strong> that help explain or predict phenomena by specifying relationships among variables. For social workers, it serves as a lens through which we understand human behavior, social problems, and intervention mechanisms.</p>
+      </div>
+      <div class="card teal">
+        <h4 style="color:#7ee8d8;margin-bottom:8px;">📖 Key Voices</h4>
+        <ul class="content-list">
+          <li><strong>Brekke (2012):</strong> Theory is "the foundation of social work's scientific identity"</li>
+          <li><strong>Thyer (2001):</strong> Theories are "attempts to retrospectively explain and prospectively predict"</li>
+          <li><strong>Sherraden (2000):</strong> Theory should be harnessed as a <em>tool for social change</em> — committed to improving the lives of vulnerable populations</li>
+          <li><strong>Watkins:</strong> Theory must be provisional — open to revision when it stops explaining what is happening</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card" style="border-left:4px solid var(--gold);">
+      <h4 style="color:var(--gold);margin-bottom:8px;">🔍 What Theory is NOT:</h4>
+      <div class="three-col" style="gap:8px;">
+        <div style="background:rgba(155,35,53,.1);border-radius:6px;padding:8px;font-size:.82em;"><strong style="color:#f87171;">❌ A Model</strong><br>A model represents concepts visually but doesn't specify causal relationships</div>
+        <div style="background:rgba(155,35,53,.1);border-radius:6px;padding:8px;font-size:.82em;"><strong style="color:#f87171;">❌ A Perspective</strong><br>An emphasis or point of view — broader than theory, less specific about mechanisms</div>
+        <div style="background:rgba(155,35,53,.1);border-radius:6px;padding:8px;font-size:.82em;"><strong style="color:#f87171;">❌ A Hypothesis</strong><br>A single testable proposition — not the full system of interrelated ideas that makes a theory</div>
+      </div>
+    </div>
+    <div class="note" style="font-size:.83em;">
+      <strong>Theory &amp; Paradigm Connection:</strong> Your paradigm tells you <em>what</em> you believe about reality. Your theory tells you <em>how</em> the specific phenomenon works within that reality. A Transformative paradigm + MMRI theory, for example, frames Black racial identity not as a deficit to be managed, but as a source of resilience and pride.
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S15 THEORY AS LIVING INSTRUMENT ═══ -->
+<div class="slide" id="s21">
+  <h2 class="slide-title">Theory as a Living Instrument</h2>
+  <h3 class="sub-title">Lessons from Dr. Proscovia Nabunya — Click each step to expand</h3>
+  <div style="display:flex;flex-direction:column;gap:8px;flex:1;overflow:auto;">
+    <div class="note" style="font-size:.82em;margin-bottom:4px;">
+      Dr. Nabunya's HIV prevention research with Ugandan adolescents models exactly what theory should do — it evolves in response to evidence rather than constraining it.
+    </div>
+    <div class="theory-step" onclick="toggleStep(this)">
+      <div style="display:flex;align-items:center;gap:10px;font-weight:700;font-size:.9em;"><span style="color:var(--gold);">01</span> Start with secondary data + a guiding theory</div>
+      <div class="detail">Dr. Nabunya began with <strong>Social Support Theory</strong> as her framework — using it to operationalize caregiver communication, peer networks, and HIV disclosure comfort. She used secondary data analysis to stress-test her initial assumptions before collecting primary data. This is methodologically humble: test what you think you know before building something bigger.</div>
+    </div>
+    <div class="theory-step" onclick="toggleStep(this)">
+      <div style="display:flex;align-items:center;gap:10px;font-weight:700;font-size:.9em;"><span style="color:var(--gold);">02</span> Let the data challenge you</div>
+      <div class="detail">When the data did not support her initial hypothesis about non-kin social networks, she did not treat this as failure. She treated it as an <em>invitation to look more deeply</em>. The unexpected finding reframed how stigma operates as a structural barrier — opening new questions that a single theory hadn't anticipated.</div>
+    </div>
+    <div class="theory-step" onclick="toggleStep(this)">
+      <div style="display:flex;align-items:center;gap:10px;font-weight:700;font-size:.9em;"><span style="color:var(--gold);">03</span> Theory is provisional, not sacred</div>
+      <div class="detail">She did not abandon Social Support Theory when it stopped fully explaining the patterns — she <strong>supplemented</strong> it. Theory is a tool, not a bible. When a theory stops explaining what is happening, it should be open to questioning, revision, or supplementation. This dynamic relationship between theory and data is the hallmark of rigorous, responsive research.</div>
+    </div>
+    <div class="theory-step" onclick="toggleStep(this)">
+      <div style="display:flex;align-items:center;gap:10px;font-weight:700;font-size:.9em;"><span style="color:var(--gold);">04</span> Add methods when the data demands it</div>
+      <div class="detail">When structural patterns of stigma emerged that quantitative data alone couldn't explain, she integrated qualitative methods — not because a checklist required it, but because the <em>evidence demanded deeper understanding</em>. This is methodological flexibility: responsiveness over rigidity.</div>
+    </div>
+    <div class="theory-step" onclick="toggleStep(this)">
+      <div style="display:flex;align-items:center;gap:10px;font-weight:700;font-size:.9em;"><span style="color:var(--gold);">05</span> The best theory may cross disciplinary lines</div>
+      <div class="detail">Grounding theory selection in <em>related disciplines</em> — not just defaulting to familiar frameworks — leads to better theoretical fit. For research on Black men's mental health, this may mean drawing from public health, Black psychology, sociology, AND African American studies. Resist the comfort of the known.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S16 THEORIES IN BLACK MEN'S RESEARCH ═══ -->
+<div class="slide" id="s22">
+  <h2 class="slide-title">Key Theories in Black Men's Research</h2>
+  <h3 class="sub-title">Frameworks that center Black identity, dignity, and experience — not deficits</h3>
+  <div class="para-tabs">
+    <button class="para-tab active" data-p="mmri" onclick="showPara('bm','mmri',this)">MMRI (Sellers)</button>
+    <button class="para-tab" data-p="nig" onclick="showPara('bm','nig',this)">Nigrescence (Cross)</button>
+    <button class="para-tab" data-p="rs" onclick="showPara('bm','rs',this)">Racial Socialization</button>
+    <button class="para-tab" data-p="eri" onclick="showPara('bm','eri',this)">Ethnic-Racial Identity</button>
+  </div>
+  <div id="bm-mmri" class="para-panel visible" style="flex:1;overflow:auto;">
+    <div class="two-col">
+      <div class="card gold">
+        <h4 style="color:var(--gold);margin-bottom:8px;">Multidimensional Model of Racial Identity (MMRI)</h4>
+        <p style="font-size:.82em;line-height:1.55;margin-bottom:8px;"><em>Sellers, Smith, Shelton, Rowley &amp; Chavous (1998), Personality &amp; Social Psychology Review</em></p>
+        <p style="font-size:.82em;line-height:1.55;">The MMRI proposes 4 dimensions of African American racial identity:</p>
+        <ul class="content-list" style="margin-top:6px;">
+          <li><strong>Salience:</strong> How relevant is race to one's self-concept in a given situation?</li>
+          <li><strong>Centrality:</strong> How central is race to one's self-concept overall?</li>
+          <li><strong>Regard:</strong> How positively/negatively does one feel about being Black (private &amp; public)?</li>
+          <li><strong>Ideology:</strong> What beliefs does one hold about how Black people should act?</li>
+        </ul>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div class="card teal">
+          <h4 style="color:#7ee8d8;margin-bottom:6px;">Why this theory matters</h4>
+          <p style="font-size:.82em;line-height:1.5;">MMRI synthesizes two historical approaches: (1) universal properties of racial identity AND (2) the qualitative meaning of being African American, with its unique cultural and historical experiences. It refuses to treat Black identity as a single, monolithic fact.</p>
+        </div>
+        <div class="note" style="font-size:.82em;">
+          <strong>Research Use:</strong> The Cross Racial Identity Scale (CRIS) was developed to validate MMRI constructs quantitatively. Boyd et al. (2025) build on this tradition — measuring authenticity as a protective factor connected to identity centrality and positive regard.
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="bm-nig" class="para-panel" style="flex:1;overflow:auto;">
+    <div class="two-col">
+      <div class="card purple">
+        <h4 style="color:#c4b5fd;margin-bottom:8px;">Nigrescence Theory (Cross, 1971; Cross et al., 2022)</h4>
+        <p style="font-size:.82em;line-height:1.55;margin-bottom:8px;">Nigrescence (French: "the process of becoming Black") describes the psychological journey of developing a positive Black identity. Five stages:</p>
+        <ul class="content-list">
+          <li><strong>Pre-Encounter:</strong> Race is not salient; may internalize Euro-American worldview</li>
+          <li><strong>Encounter:</strong> A significant racialized event shatters existing identity (e.g., witnessing George Floyd's murder)</li>
+          <li><strong>Immersion-Emersion:</strong> Deep immersion in Black culture; rejection of whiteness</li>
+          <li><strong>Internalization:</strong> Stable, positive Black identity; can engage across races</li>
+          <li><strong>Internalization-Commitment:</strong> Sustained activism and advocacy for Black communities</li>
+        </ul>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div class="card gold">
+          <h4 style="color:var(--gold);margin-bottom:6px;">Cross et al. (2022) Application</h4>
+          <p style="font-size:.82em;line-height:1.5;">Applied Nigrescence to Black Lives Matter 2020 protests — the video of George Floyd's death functioned as a <em>collective Encounter</em>: triggering mass identity reconsideration and movement toward Immersion-Emersion and Internalization-Commitment across millions.</p>
+        </div>
+        <div class="note" style="font-size:.82em;">
+          <strong>Paradigm connection:</strong> This work is firmly <strong>Transformative</strong> — it names police violence as the research context, centers Black psychological responses as legitimate knowledge, and uses theory to explain both individual AND collective responses to oppression.
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="bm-rs" class="para-panel" style="flex:1;overflow:auto;">
+    <div class="two-col">
+      <div class="card teal">
+        <h4 style="color:#7ee8d8;margin-bottom:8px;">Racial Socialization Theory</h4>
+        <p style="font-size:.82em;line-height:1.55;margin-bottom:6px;"><em>Butler-Barnes et al. (2018) — J. of Research on Adolescence</em></p>
+        <p style="font-size:.82em;line-height:1.55;">Racial socialization refers to the <strong>verbal and non-verbal messages</strong> transmitted across generations to help Black youth develop a positive racial identity, understand racism, and navigate a racially stratified society. Key messages include:</p>
+        <ul class="content-list" style="margin-top:6px;">
+          <li><strong>Cultural socialization:</strong> Pride in Black heritage and culture</li>
+          <li><strong>Preparation for bias:</strong> Explicit warnings about racism</li>
+          <li><strong>Promotion of egalitarianism:</strong> Treating everyone equally</li>
+          <li><strong>Silence:</strong> Never talking about race at all</li>
+        </ul>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div class="card gold">
+          <h4 style="color:var(--gold);margin-bottom:6px;">Butler-Barnes (2018) Finding</h4>
+          <p style="font-size:.82em;line-height:1.5;">School-based racial socialization had significant protective effects on Black adolescents' academic outcomes and mental health — demonstrating that <em>how schools talk (or don't talk) about race</em> is itself a research variable with real consequences.</p>
+        </div>
+        <div class="note" style="font-size:.82em;"><strong>Application for Black men's research:</strong> Understanding what messages Black boys received about their race during adolescence helps explain their adult identity, coping styles, and willingness to seek help.</div>
+      </div>
+    </div>
+  </div>
+  <div id="bm-eri" class="para-panel" style="flex:1;overflow:auto;">
+    <div class="two-col">
+      <div class="card" style="border-left:4px solid var(--gold);">
+        <h4 style="color:var(--gold);margin-bottom:8px;">Ethnic-Racial Identity (ERI) Framework</h4>
+        <p style="font-size:.82em;line-height:1.55;margin-bottom:6px;"><em>Umaña-Taylor (2014); Phinney &amp; Ong (2007); Cokley (2007)</em></p>
+        <p style="font-size:.82em;line-height:1.55;">ERI describes the component of self-concept that derives from knowledge of, and feelings about, one's ethnic/racial group membership. Key dimensions:</p>
+        <ul class="content-list" style="margin-top:6px;">
+          <li><strong>Exploration:</strong> Active process of seeking information about one's ethnic group</li>
+          <li><strong>Resolution/Commitment:</strong> Achieving a clear understanding of and emotional investment in one's identity</li>
+          <li><strong>Affirmation:</strong> Positive feelings about one's ethnic group membership</li>
+        </ul>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div class="card teal">
+          <h4 style="color:#7ee8d8;margin-bottom:6px;">Cokley (2007) — African American Racial Identity</h4>
+          <p style="font-size:.82em;line-height:1.5;">Distinguishes <em>ethnic identity</em> (connection to cultural practices, pride) from <em>racial identity</em> (consciousness of belonging to a racialized group in a racist society). For Black men, both matter — and they operate differently.</p>
+        </div>
+        <div class="note" style="font-size:.82em;"><strong>Key insight (nihms149145.pdf):</strong> Positive ethnic-racial identity has been consistently linked to resilience, academic engagement, and mental health outcomes in Black youth — making it a protective factor, not just a demographic variable.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S17 ACTIVITY 2 — THEORY MAPPING ═══ -->
+<div class="slide" id="s23">
+  <h2 class="slide-title">✏️ Activity 2 — Theory Mapping</h2>
+  <h3 class="sub-title">Connect a theory to a real study. Fill in the map below — we'll discuss as a group.</h3>
+  <div class="two-col" style="flex:1;overflow:auto;gap:14px;">
+    <div class="card gold" style="display:flex;flex-direction:column;gap:8px;">
+      <h4 style="color:var(--gold);">Step 1 — Pick a study from this week's readings</h4>
+      <div id="study-btns" style="display:flex;flex-direction:column;gap:6px;">
+        <button class="quiz-opt" onclick="selectStudy(this,'Boyd et al. (2025) — Authenticity & mental health in Black men (AJPH)')">Boyd et al. (2025) — Authenticity &amp; mental health</button>
+        <button class="quiz-opt" onclick="selectStudy(this,'Cross et al. (2022) — Nigrescence & BLM protests')">Cross et al. (2022) — Nigrescence &amp; BLM</button>
+        <button class="quiz-opt" onclick="selectStudy(this,'Sellers et al. (1998) — MMRI: Racial identity dimensions')">Sellers et al. (1998) — MMRI</button>
+        <button class="quiz-opt" onclick="selectStudy(this,'Butler-Barnes et al. (2018) — Racial socialization in schools')">Butler-Barnes et al. (2018) — Racial socialization</button>
+      </div>
+      <div id="study-selected" style="display:none;padding:8px;background:rgba(201,168,76,.15);border-radius:6px;font-size:.82em;font-weight:700;color:var(--gold);"></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <h4 style="color:var(--gold);font-size:.9em;">Step 2 — Complete the Theory Map</h4>
+      <div style="font-size:.8em;font-weight:700;color:rgba(255,255,255,.6);">What theory (or theories) does the study use?</div>
+      <textarea class="reflection-area" id="tm1" rows="2" placeholder="e.g., Nigrescence Theory, Social Support Theory, MMRI..."></textarea>
+      <div style="font-size:.8em;font-weight:700;color:rgba(255,255,255,.6);">How does the theory shape the research question?</div>
+      <textarea class="reflection-area" id="tm2" rows="2" placeholder="Without this theory, what question would be invisible?"></textarea>
+      <div style="font-size:.8em;font-weight:700;color:rgba(255,255,255,.6);">What does the theory explain well? What does it miss?</div>
+      <textarea class="reflection-area" id="tm3" rows="2" placeholder="What are the limits? What might need a supplement?"></textarea>
+      <div style="font-size:.8em;font-weight:700;color:rgba(255,255,255,.6);">What paradigm does this theory align with?</div>
+      <textarea class="reflection-area" id="tm4" rows="2" placeholder="Post-Positivist / Constructivist / Transformative / etc. — and why?"></textarea>
+      <div style="display:flex;gap:8px;margin-top:4px;">
+        <button class="reflection-save" onclick="saveReflection('tm1','');saveReflection('tm2','');saveReflection('tm3','');saveReflection('tm4','');showSaved('tm-saved')">💾 Save Map</button>
+        <span class="reflection-saved" id="tm-saved">✓ Saved!</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S18 SECTION BREAK — REFLEXIVITY ═══ -->
+<div class="slide slide-section" id="s24">
+  <div class="big-number">03</div>
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:20px;">
+    <div style="font-size:.8em;letter-spacing:.1em;opacity:.5;margin-bottom:10px;">SECTION THREE</div>
+    <h2 class="slide-title" style="font-size:2.2em;">Reflexivity</h2>
+    <p class="sub-title" style="font-size:1em;max-width:550px;">You are never a neutral observer. Your identity, history, and positionality enter the room before your research question does. Reflexivity is the practice of knowing that — and accounting for it.</p>
+    <div style="margin-top:20px;max-width:550px;">
+      <p style="font-size:.85em;opacity:.7;font-style:italic;">"Investigator reflexivity has become a core aspect of designing, conducting, and reporting qualitative research... It allows researchers to be self-aware, to address limitations in their perspectives that might hamper their research, and to be transparent in their reporting."</p>
+      <p style="font-size:.75em;opacity:.5;margin-top:4px;">— Levitt (2025), <em>Qualitative Psychology</em></p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S19 WHAT IS REFLEXIVITY ═══ -->
+<div class="slide" id="s25">
+  <h2 class="slide-title">What Is Reflexivity?</h2>
+  <h3 class="sub-title">Levitt (2025) · Mertens (2023) · The Transformative &amp; Indigenous Paradigms</h3>
+  <div style="display:flex;flex-direction:column;gap:10px;flex:1;overflow:auto;">
+    <div class="two-col">
+      <div class="card gold">
+        <h4 style="color:var(--gold);margin-bottom:8px;">Definition (Levitt, 2025)</h4>
+        <p style="font-size:.84em;line-height:1.6;">Investigator reflexivity is the ongoing, deliberate practice of examining how the researcher's own identity, assumptions, social position, and lived experiences influence every stage of the research — from question development through data collection, analysis, and reporting.</p>
+        <p style="font-size:.8em;opacity:.75;margin-top:6px;">It is not a one-time statement in a methods section. It is a <em>continuous commitment</em> throughout the entire research process.</p>
+      </div>
+      <div class="card teal">
+        <h4 style="color:#7ee8d8;margin-bottom:8px;">Epistemic Privilege</h4>
+        <p style="font-size:.84em;line-height:1.6;">From feminist-multicultural theory: the idea that researchers who share lived experience with their participants may have both unique <strong>insight</strong> (they understand the community from the inside) AND unique <strong>blind spots</strong> (they may take for granted what needs to be questioned).</p>
+        <p style="font-size:.8em;opacity:.75;margin-top:6px;">A Black male researcher studying Black men's mental health has epistemic privilege — but that is not an excuse for skipping reflexivity. It's a reason to be <em>even more careful</em>.</p>
+      </div>
+    </div>
+    <div class="card" style="border-left:4px solid var(--purple);">
+      <h4 style="color:#c4b5fd;margin-bottom:8px;">Reflexivity Across Paradigms (Mertens, 2023)</h4>
+      <table class="table-grid">
+        <tr><th style="color:#63B3ED;width:25%;">Post-Positivist</th><td>Acknowledge and minimize bias; maintain objectivity; disclose limitations</td></tr>
+        <tr><th style="color:#7ee8d8;">Constructivist</th><td>Actively interrogate your role in co-constructing knowledge; use member checking</td></tr>
+        <tr><th style="color:#c4b5fd;">Transformative</th><td>Examine how your positionality relates to power — who benefits from your work?</td></tr>
+        <tr><th style="color:#68D391;">Indigenous</th><td>Reflexivity includes spiritual and relational accountability to community; decolonize your methods</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S20 POSITIONALITY ═══ -->
+<div class="slide" id="s26">
+  <h2 class="slide-title">Positionality — Who Are You in the Research?</h2>
+  <h3 class="sub-title">A guided reflection. There are no right answers — only honest ones.</h3>
+  <div class="two-col" style="flex:1;overflow:auto;gap:14px;">
+    <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+      <h4 style="color:var(--gold);margin-bottom:4px;">🔍 What to Reflect On:</h4>
+      <ul class="content-list" style="gap:6px;">
+        <li><strong>Identity:</strong> Race, gender, class, generation, education, sexuality, nationality</li>
+        <li><strong>Insider/Outsider status:</strong> Do you share lived experience with the people you're studying?</li>
+        <li><strong>Power:</strong> What institutional power do you hold relative to participants?</li>
+        <li><strong>Assumptions:</strong> What do you already "know" about Black men that might bias your questions?</li>
+        <li><strong>Motivation:</strong> Why do YOU want to study this? Who sent you? Who benefits?</li>
+        <li><strong>Gaps:</strong> What experiences will you never fully understand from the outside — and how will you account for that?</li>
+      </ul>
+      <div class="note" style="font-size:.82em;margin-top:4px;">
+        <strong>From the Transformative Paradigm (Mertens):</strong> Relationships need to be responsive to culture and context and consciously address issues of power inequities. Knowledge gained by lived experience is valued and integrated.
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <h4 style="color:var(--gold);font-size:.9em;">✏️ Write Your Positionality Statement</h4>
+      <div style="font-size:.79em;color:rgba(255,255,255,.55);font-style:italic;">Use the prompts: "I am a [describe identity]... My background shapes my perspective by... When working with Black men, my position as [insider/outsider/both] may mean... I will address this by..."</div>
+      <textarea class="reflection-area" id="pos1" rows="7" placeholder="I am a... My background shapes my perspective by... In relation to Black men's research, my position means... To address this, I will..."></textarea>
+      <div style="font-size:.8em;font-weight:700;color:rgba(255,255,255,.6);">What is one assumption about Black men you need to actively examine before doing research with this community?</div>
+      <textarea class="reflection-area" id="pos2" rows="3" placeholder="The assumption is... I developed it because... I will challenge it by..."></textarea>
+      <div style="display:flex;gap:8px;margin-top:4px;">
+        <button class="reflection-save" onclick="saveReflection('pos1','pos-saved');saveReflection('pos2','')">💾 Save Reflection</button>
+        <span class="reflection-saved" id="pos-saved">✓ Saved!</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══ S21 ETHICAL HISTORY ═══ -->
+<div class="slide" id="s27">
+  <h2 class="slide-title">Ethical History — The Cases That Changed Research</h2>
+  <h3 class="sub-title">Understanding why ethical protections exist requires knowing what happened when they didn't</h3>
+  <div class="two-col" style="flex:1;overflow:auto;gap:12px;">
+    <div class="card red">
+      <h4 style="color:#f87171;margin-bottom:8px;">⚠️ Laud Humphreys — Tearoom Trade (1970)</h4>
+      <p style="font-size:.82em;line-height:1.55;margin-bottom:8px;">Humphreys studied anonymous sexual encounters between men in public restrooms. He acted as a lookout, secretly recorded license plates to find home addresses, then interviewed participants under a completely different pretense — never revealing his true intent or that they had been observed.</p>
+      <ul class="content-list">
+        <li><strong>Finding:</strong> Only 14% identified as homosexual; many were married with children</li>
+        <li><strong>Ethical violations:</strong> No informed consent, deception, severe potential harm if participants were outed</li>
+        <li><strong>Outcome:</strong> Awarded PhD; controversy prompted petitions to rescind his degree</li>
+      </ul>
+    </div>
+    <div class="card red">
+      <h4 style="color:#f87171;margin-bottom:8px;">⚠️ Tuskegee Syphilis Study (1932–1972)</h4>
+      <p style="font-size:.82em;line-height:1.55;margin-bottom:8px;">The U.S. Public Health Service studied untreated syphilis in 399 Black men in Alabama. Men were told they were receiving free healthcare — they were never informed they had syphilis, never told they were in a study, and treatment was withheld even after penicillin became widely available.</p>
+      <ul class="content-list">
+        <li><strong>Violations:</strong> No consent, active deception, withheld treatment, exploitation of a vulnerable population</li>
+        <li><strong>Impact:</strong> Led directly to the National Research Act (1974) and creation of IRBs</li>
+        <li><strong>Legacy:</strong> Explains deep, earned mistrust of research institutions in Black communities today</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note" style="margin-top:10px;font-size:.82em;">
+    <strong>Why this matters for YOUR research:</strong> When a Black man hesitates to participate in your study, his skepticism is historically justified. Earning trust is not a formality — it is a foundational ethical obligation.
+  </div>
+</div>
+
+<!-- ═══ S22 HISTORY OF ETHICAL PROTECTIONS ═══ -->
+<div class="slide" id="s28">
+  <h2 class="slide-title">History of Ethical Protections</h2>
+  <h3 class="sub-title">Nuremberg Code → IRBs → National Research Act — A Timeline of Hard-Won Protections</h3>
+  <div style="display:flex;flex-direction:column;gap:10px;flex:1;overflow:auto;">
+    <div class="card gold">
+      <h4 style="color:var(--gold);margin-bottom:8px;">📜 The Nuremberg Code (1947)</h4>
+      <p style="font-size:.83em;line-height:1.55;">Developed in response to Nazi medical experiments during WWII. Established the first international standard requiring <strong>voluntary consent</strong> as "absolutely essential" and that the degree of risk must never exceed the humanitarian importance of the problem to be solved. The foundation of all research ethics that followed.</p>
+    </div>
+    <div class="card teal">
+      <h4 style="color:#7ee8d8;margin-bottom:8px;">🏛️ Institutional Review Boards (IRBs)</h4>
+      <p style="font-size:.83em;line-height:1.55;margin-bottom:8px;">Ethical review committees that approve, monitor, and review all research involving human subjects. Federal law requires any agency receiving federal funding to maintain an IRB.</p>
+      <div class="three-col" style="gap:6px;">
+        <div style="background:rgba(42,123,111,.15);border-radius:6px;padding:6px 8px;font-size:.78em;"><strong>Ensure</strong> fair selection of subjects</div>
+        <div style="background:rgba(42,123,111,.15);border-radius:6px;padding:6px 8px;font-size:.78em;"><strong>Minimize</strong> and disclose risks</div>
+        <div style="background:rgba(42,123,111,.15);border-radius:6px;padding:6px 8px;font-size:.78em;"><strong>Protect</strong> vulnerable populations</div>
+        <div style="background:rgba(42,123,111,.15);border-radius:6px;padding:6px 8px;font-size:.78em;"><strong>Obtain</strong> informed consent</div>
+        <div style="background:rgba(42,123,111,.15);border-radius:6px;padding:6px 8px;font-size:.78em;"><strong>Safeguard</strong> privacy &amp; confidentiality</div>
+        <div style="background:rgba(42,123,111,.15);border-radius:6px;padding:6px 8px;font-size:.78em;"><strong>Monitor</strong> data protection</div>
+      </div>
+    </div>
+    <div class="card">
+      <h4 style="color:var(--gold);margin-bottom:8px;">⚖️ National Research Act (1974) → The Belmont Report (1978)</h4>
+      <p style="font-size:.83em;line-height:1.55;">Congress passed the National Research Act directly in response to Tuskegee. It created the National Commission for the Protection of Human Subjects — which produced the <strong>Belmont Report</strong>, the foundational ethical document for all U.S. human subjects research.</p>
+    </div>
+    <div class="note" style="font-size:.82em;">
+      <strong>Do all social workers abide by IRBs?</strong> Not always. Routine evaluation research and program assessment in social work agencies sometimes falls outside formal IRB oversight — raising ongoing questions about accountability in practice settings.
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S23 BELMONT REPORT ═══ -->
+<div class="slide" id="s29">
+  <h2 class="slide-title">The Belmont Report (1978)</h2>
+  <h3 class="sub-title">Three principles that govern all ethical research with human subjects</h3>
+  <div style="display:flex;flex-direction:column;gap:10px;flex:1;overflow:auto;">
+    <div class="three-col" style="gap:10px;">
+      <div class="card" style="border-top:4px solid #3182CE;">
+        <h4 style="color:#63B3ED;margin-bottom:8px;">1. Respect for Persons</h4>
+        <p style="font-size:.82em;line-height:1.55;margin-bottom:8px;">Individuals are autonomous agents. Persons with diminished autonomy — children, prisoners, adults with cognitive delays — are entitled to additional protection.</p>
+        <div style="font-size:.78em;background:rgba(49,130,206,.1);border-radius:6px;padding:6px 8px;"><strong>Application:</strong> Informed consent — participants must understand and voluntarily agree to participate</div>
+      </div>
+      <div class="card teal">
+        <h4 style="color:#7ee8d8;margin-bottom:8px;">2. Beneficence</h4>
+        <p style="font-size:.82em;line-height:1.55;margin-bottom:8px;">Do not harm. Maximize possible benefits and minimize possible harms. The humanitarian value of knowledge produced must justify the risks imposed on participants.</p>
+        <div style="font-size:.78em;background:rgba(42,123,111,.15);border-radius:6px;padding:6px 8px;"><strong>Application:</strong> Systematic assessment of risks and benefits — never put participants at risk for knowledge of marginal value</div>
+      </div>
+      <div class="card purple">
+        <h4 style="color:#c4b5fd;margin-bottom:8px;">3. Justice</h4>
+        <p style="font-size:.82em;line-height:1.55;margin-bottom:8px;">Who bears the burdens? Who receives the benefits? Research must not exploit vulnerable or marginalized groups — those who bear risk should also benefit from the knowledge produced.</p>
+        <div style="font-size:.78em;background:rgba(107,70,193,.1);border-radius:6px;padding:6px 8px;"><strong>Application:</strong> Fair, non-exploitative selection of subjects and equitable distribution of research benefits</div>
+      </div>
+    </div>
+    <div class="card gold">
+      <h4 style="color:var(--gold);margin-bottom:6px;">Part A: Boundaries Between Practice and Research</h4>
+      <p style="font-size:.83em;line-height:1.55;">The Belmont Report distinguishes "practice" (interventions to benefit an individual) from "research" (activities to develop generalizable knowledge). Many real activities blur both — this is exactly where ethical scrutiny is most important.</p>
+    </div>
+    <div class="card red">
+      <h4 style="color:#f87171;margin-bottom:6px;">Tuskegee Violated All Three Principles:</h4>
+      <div class="three-col" style="gap:6px;font-size:.78em;">
+        <div style="padding:6px;">❌ <strong>Respect for Persons:</strong> No consent; men deceived about their diagnosis</div>
+        <div style="padding:6px;">❌ <strong>Beneficence:</strong> Treatment withheld; participants actively harmed</div>
+        <div style="padding:6px;">❌ <strong>Justice:</strong> Exploited vulnerable Black men for knowledge that benefited others</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S24 NASW CODE OF ETHICS ═══ -->
+<div class="slide" id="s30">
+  <h2 class="slide-title">NASW Code of Ethics — Six Core Values</h2>
+  <h3 class="sub-title">Ethical practice and ethical research are inseparable — the same values govern both</h3>
+  <div class="two-col" style="flex:1;overflow:auto;gap:12px;">
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <div class="card" style="border-left:4px solid var(--gold);">
+        <h4 style="color:var(--gold);margin-bottom:6px;">⚙️ Service</h4>
+        <p style="font-size:.83em;line-height:1.5;">Social workers' primary goal is to help people in need. Research is in service of communities — not careers. Ask: who does this study actually serve?</p>
+      </div>
+      <div class="card" style="border-left:4px solid var(--purple);">
+        <h4 style="color:#c4b5fd;margin-bottom:6px;">✊🏾 Social Justice</h4>
+        <p style="font-size:.83em;line-height:1.5;">Pursue social change on behalf of vulnerable and oppressed individuals. Research that ignores power, race, or structural inequality fails this value.</p>
+      </div>
+      <div class="card teal">
+        <h4 style="color:#7ee8d8;margin-bottom:6px;">🌟 Dignity and Worth of the Person</h4>
+        <p style="font-size:.83em;line-height:1.5;">Every person deserves respect. In research: never treat participants as data points. Never publish findings that dehumanize or pathologize communities.</p>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <div class="card" style="border-left:4px solid var(--teal);">
+        <h4 style="color:#7ee8d8;margin-bottom:6px;">🤝 Importance of Human Relationships</h4>
+        <p style="font-size:.83em;line-height:1.5;">Relationships are the primary vehicle of change. Research relationships with community must be built on trust, reciprocity, and genuine care — not extraction.</p>
+      </div>
+      <div class="card gold">
+        <h4 style="color:var(--gold);margin-bottom:6px;">🔒 Integrity</h4>
+        <p style="font-size:.83em;line-height:1.5;">Behave in a trustworthy manner. Be transparent about methods, funding, conflicts of interest, and limitations. Never manipulate or selectively report data.</p>
+      </div>
+      <div class="card" style="border-left:4px solid #3182CE;">
+        <h4 style="color:#63B3ED;margin-bottom:6px;">📚 Competence</h4>
+        <p style="font-size:.83em;line-height:1.5;">Practice only within your areas of competence. Doing research on communities you don't understand — without building that understanding — violates this value.</p>
+      </div>
+    </div>
+  </div>
+  <div class="note" style="margin-top:10px;font-size:.82em;">
+    <strong>Connection:</strong> The Belmont Report covers the ethics of research design. The NASW Code covers the ethics of the researcher's character. You need both — rigorous methods AND a researcher who embodies these values.
+  </div>
+</div>
+
+<!-- ═══ S25 ETHICAL DECISIONS ACROSS RESEARCH PROCESS ═══ -->
+<div class="slide" id="s31">
+  <h2 class="slide-title">Ethical Decisions Across the Research Process</h2>
+  <h3 class="sub-title">Ethics aren't just in the consent form — they run through every stage of your study</h3>
+  <div style="display:flex;flex-direction:column;gap:8px;flex:1;overflow:auto;">
+    <div class="card" style="border-left:4px solid var(--gold);">
+      <h4 style="color:var(--gold);margin-bottom:6px;">1. The Research Question</h4>
+      <ul class="content-list">
+        <li>Is the research effort likely to benefit individuals or groups in need?</li>
+        <li>Will it meaningfully add to the social work knowledge base?</li>
+        <li>Is the question framed from a deficit lens — or from a strengths and resilience lens?</li>
+      </ul>
+    </div>
+    <div class="card teal">
+      <h4 style="color:#7ee8d8;margin-bottom:6px;">2. The Research Design</h4>
+      <ul class="content-list">
+        <li><strong>Equipoise / Uncertainty Principle:</strong> Only randomize participants to treatment vs. control if there is genuine uncertainty about which condition is better. You cannot withhold a known effective treatment.</li>
+        <li><strong>Deception (Milgram Study, 1974):</strong> Participants believed they were administering real electric shocks to others. Deception is sometimes necessary — but always requires a thorough <em>debriefing</em> at the end of the study.</li>
+      </ul>
+    </div>
+    <div class="card purple">
+      <h4 style="color:#c4b5fd;margin-bottom:6px;">3. Sample Selection &amp; Recruitment</h4>
+      <ul class="content-list">
+        <li>Is your sample representative of the target population?</li>
+        <li>Is it diverse enough to avoid overgeneralizing findings to all Black men?</li>
+        <li>Are all recruitment procedures ethically sound — no coercion, no undue inducement?</li>
+      </ul>
+    </div>
+    <div class="card" style="border-left:4px solid var(--teal);">
+      <h4 style="color:#7ee8d8;margin-bottom:6px;">4. Data Collection</h4>
+      <ul class="content-list">
+        <li><strong>How</strong> data are collected — does the method fit the community's cultural norms?</li>
+        <li><strong>Who</strong> collects the data — does researcher identity affect what participants share?</li>
+        <li><strong>Frequency and timing</strong> — is re-exposure to trauma minimized?</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S26 INFORMED CONSENT PROCESS ═══ -->
+<div class="slide" id="s32">
+  <h2 class="slide-title">The Informed Consent Process</h2>
+  <h3 class="sub-title">Informed consent is not a signature — it is a process with three components</h3>
+  <div style="display:flex;flex-direction:column;gap:10px;flex:1;overflow:auto;">
+    <div class="card gold">
+      <h4 style="color:var(--gold);margin-bottom:8px;">1. Determining Competency to Provide Consent</h4>
+      <p style="font-size:.83em;line-height:1.55;margin-bottom:6px;"><strong>Capacity:</strong> Does this person have the cognitive ability to fully understand what they are agreeing to?</p>
+      <p style="font-size:.83em;line-height:1.55;"><strong>Special populations require extra protections:</strong> Children, prisoners, adults with mental or cognitive delays. These groups cannot always give fully autonomous consent — IRBs require additional safeguards for all research involving them.</p>
+    </div>
+    <div class="card teal">
+      <h4 style="color:#7ee8d8;margin-bottom:8px;">2. Providing Adequate Information</h4>
+      <p style="font-size:.83em;line-height:1.55;margin-bottom:6px;">Researchers are ethically obligated to provide information so that participants <strong>fully understand</strong> the study and their involvement. Plain language. No jargon. Culturally appropriate. In participants' language if needed. Must include:</p>
+      <ul class="content-list">
+        <li>Purpose, expected duration, and procedures</li>
+        <li>Foreseeable risks or discomforts</li>
+        <li>Expected benefits (to participant and/or others)</li>
+        <li><strong>Voluntary participation:</strong> They can withdraw at any time, for any reason, with no penalty</li>
+      </ul>
+    </div>
+    <div class="card purple">
+      <h4 style="color:#c4b5fd;margin-bottom:8px;">3. Anonymity vs. Confidentiality — Know the Difference</h4>
+      <div class="two-col" style="gap:8px;margin-top:4px;">
+        <div style="background:rgba(107,70,193,.15);border-radius:8px;padding:10px 12px;">
+          <p style="font-size:.83em;font-weight:700;color:#c4b5fd;margin-bottom:4px;">Anonymous Data</p>
+          <p style="font-size:.81em;line-height:1.5;">There is <em>no way</em> for researchers to connect any piece of information to any individual participant. Example: truly anonymous online surveys with no tracking codes.</p>
+        </div>
+        <div style="background:rgba(42,123,111,.15);border-radius:8px;padding:10px 12px;">
+          <p style="font-size:.83em;font-weight:700;color:#7ee8d8;margin-bottom:4px;">Confidential Data</p>
+          <p style="font-size:.81em;line-height:1.5;">Researchers <em>can</em> link responses to individuals (via ID numbers) but are obligated to protect that information and never disclose it. Example: interview studies with assigned participant codes.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S27 SPECIAL CONSIDERATIONS ═══ -->
+<div class="slide" id="s33">
+  <h2 class="slide-title">Special Considerations in Research</h2>
+  <h3 class="sub-title">Three contexts requiring extra ethical attention beyond standard IRB review</h3>
+  <div style="display:flex;flex-direction:column;gap:10px;flex:1;overflow:auto;">
+    <div class="card gold">
+      <h4 style="color:var(--gold);margin-bottom:8px;">🌍 1. International Research</h4>
+      <ul class="content-list">
+        <li>Methods must be <strong>culturally sensitive and locally approved</strong> — consent forms that work in the US may not translate legally or culturally elsewhere</li>
+        <li>IRBs may require demonstrated understanding of the country, culture, and customs before approval</li>
+        <li><strong>Example:</strong> A survey built on Western notions of individual privacy may be inappropriate in communities where family or community leaders make collective decisions about participation</li>
+      </ul>
+    </div>
+    <div class="card teal">
+      <h4 style="color:#7ee8d8;margin-bottom:8px;">💻 2. Computer &amp; Internet-Based Research</h4>
+      <ul class="content-list">
+        <li>Internet-based research must provide the same levels of protection as traditional in-person research</li>
+        <li><strong>Authenticate respondents:</strong> Online anonymity means you cannot verify who is completing your survey — or whether one person submits multiple times</li>
+        <li><strong>Cautions:</strong> Anonymous participants, risk of forged or faked data, lack of direct researcher-participant interaction all affect data quality and ethical accountability</li>
+      </ul>
+    </div>
+    <div class="card purple">
+      <h4 style="color:#c4b5fd;margin-bottom:8px;">🎓 3. Students as Subjects / Students as Researchers</h4>
+      <ul class="content-list">
+        <li><strong>Students as subjects:</strong> Students participating in university or agency research are a <em>vulnerable group</em> — the power differential between students and faculty/administrators can compromise voluntary consent</li>
+        <li><strong>Students as researchers:</strong> Have a faculty member review proposals before submitting to IRB</li>
+        <li><strong>That means you:</strong> Any class project involving human participants requires ethical oversight — even informal interviews</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S28 ETHICS REFLECTION ACTIVITY ═══ -->
+<div class="slide" id="s34">
+  <h2 class="slide-title">✏️ Ethics in Action — Three Scenarios</h2>
+  <h3 class="sub-title">Apply the Belmont principles and NASW values. There are no perfect answers — only examined ones.</h3>
+  <div style="display:flex;flex-direction:column;gap:8px;flex:1;overflow:auto;">
+    <div class="card red">
+      <h4 style="color:#f87171;margin-bottom:6px;">Scenario 1 — The Case of Isa</h4>
+      <p style="font-size:.83em;line-height:1.55;margin-bottom:6px;">You are interviewing Black college men about racial stress on campus. Isa becomes visibly distressed and discloses a traumatic experience with a professor he has never shared before. He asks you to include it in the study.</p>
+      <div style="font-size:.79em;color:rgba(255,255,255,.6);margin-bottom:4px;">Which Belmont principle applies most? What do you do? Which NASW value guides you?</div>
+      <textarea class="reflection-area" id="eth-s1" rows="2" placeholder="The principle at stake is... My decision: ... because... The NASW value I draw on is..."></textarea>
+    </div>
+    <div class="card" style="border-left:4px solid var(--gold);">
+      <h4 style="color:var(--gold);margin-bottom:6px;">Scenario 2 — Online Survey Anonymity Breach</h4>
+      <p style="font-size:.83em;line-height:1.55;margin-bottom:6px;">You launch an anonymous online survey on Black men's mental health. Mid-analysis, you discover the platform automatically logged IP addresses — making all responses traceable. You promised full anonymity.</p>
+      <div style="font-size:.79em;color:rgba(255,255,255,.6);margin-bottom:4px;">What was promised? What was delivered? What ethical violation occurred, and what do you do now?</div>
+      <textarea class="reflection-area" id="eth-s2" rows="2" placeholder="The ethical violation is... To remedy this I would..."></textarea>
+    </div>
+    <div class="card teal">
+      <h4 style="color:#7ee8d8;margin-bottom:6px;">Scenario 3 — Deception in Study Design (Milgram-Style)</h4>
+      <p style="font-size:.83em;line-height:1.55;margin-bottom:6px;">Your study requires deceiving participants about its true purpose. Your IRB asks: is deception necessary? Could the study achieve its goals without it? What does a complete debriefing require?</p>
+      <div style="font-size:.79em;color:rgba(255,255,255,.6);margin-bottom:4px;">Justify the use of deception. Then describe your full debriefing plan.</div>
+      <textarea class="reflection-area" id="eth-s3" rows="2" placeholder="Deception is justified here because... My debriefing plan includes..."></textarea>
+    </div>
+    <div class="card" style="border-left:4px solid var(--purple);">
+      <h4 style="color:#c4b5fd;margin-bottom:6px;">Paradigm Lens on Ethics — Quick Mapping</h4>
+      <table class="table-grid" style="font-size:.79em;">
+        <tr><td style="color:#63B3ED;font-weight:700;width:25%;">Post-Positivist</td><td>Follow IRB; minimize harm; obtain informed consent; maintain objectivity</td></tr>
+        <tr><td style="color:#7ee8d8;font-weight:700;">Constructivist</td><td>Build rapport; represent participants' voices fairly; use member checking</td></tr>
+        <tr><td style="color:#c4b5fd;font-weight:700;">Transformative</td><td>Challenge power; return findings to community; ensure reciprocity</td></tr>
+        <tr><td style="color:#68D391;font-weight:700;">Indigenous</td><td>Relationality; reverence; reciprocity; resist colonial extraction of knowledge</td></tr>
+      </table>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <button class="reflection-save" onclick="saveReflection('eth-s1','');saveReflection('eth-s2','');saveReflection('eth-s3','');showSaved('eth-act-saved')">💾 Save All Responses</button>
+      <span class="reflection-saved" id="eth-act-saved">✓ Saved!</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S29 RESEARCH WITH UNDERSERVED GROUPS ═══ -->
+<div class="slide" id="s35">
+  <h2 class="slide-title">Research with Underserved Groups</h2>
+  <h3 class="sub-title">Why culturally competent research requires more than good intentions</h3>
+  <div style="display:flex;flex-direction:column;gap:10px;flex:1;overflow:auto;">
+    <div class="card gold">
+      <h4 style="color:var(--gold);margin-bottom:8px;">The Problem with "Color-Blind" Research</h4>
+      <p style="font-size:.83em;line-height:1.55;margin-bottom:8px;">Research methods designed with and for white, middle-class populations do not automatically translate. When applied to Black, Indigenous, or immigrant communities without adaptation, researchers risk:</p>
+      <div class="three-col" style="gap:6px;">
+        <div style="background:rgba(155,35,53,.1);border-radius:6px;padding:6px 8px;font-size:.78em;"><strong style="color:#f87171;">Measurement Bias</strong><br>Instruments validated elsewhere may not accurately measure constructs in Black communities</div>
+        <div style="background:rgba(155,35,53,.1);border-radius:6px;padding:6px 8px;font-size:.78em;"><strong style="color:#f87171;">Deficit Framing</strong><br>Comparing Black communities against white norms frames difference as deficiency</div>
+        <div style="background:rgba(155,35,53,.1);border-radius:6px;padding:6px 8px;font-size:.78em;"><strong style="color:#f87171;">Ethnocentrism</strong><br>Assuming your own cultural perspective is the universal standard for measurement</div>
+      </div>
+    </div>
+    <div class="card teal">
+      <h4 style="color:#7ee8d8;margin-bottom:8px;">Eight Considerations at a Glance</h4>
+      <div class="two-col" style="gap:8px;">
+        <ul class="content-list">
+          <li>Operational definitions must be meaningful and relevant to the community</li>
+          <li>Ethnic/cultural groups are NOT homogeneous — avoid monolithic views</li>
+          <li>Caution with within- and between-group comparisons</li>
+          <li>Be aware of socioeconomic influences and class dynamics</li>
+        </ul>
+        <ul class="content-list">
+          <li>Assess sampling strategies carefully — who is excluded?</li>
+          <li>Know the limitations of measuring variables (instrument bias, language)</li>
+          <li>Recognize difficulties in publishing findings about marginalized groups</li>
+          <li>Be sensitive to gender, sexual orientation, race, and ethnicity</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note" style="font-size:.82em;">
+      <strong>Key concept — Cultural Equivalency:</strong> Before comparing results across groups, demonstrate that you are measuring the same construct in the same way. What does "help-seeking" mean to a Black man from Detroit vs. a white man from rural Iowa? Are your instruments capturing the same thing?
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S30 CULTURALLY COMPETENT RESEARCHER ═══ -->
+<div class="slide" id="s36">
+  <h2 class="slide-title">Becoming a Culturally Competent Researcher</h2>
+  <h3 class="sub-title">Eight considerations in depth — click each tab to explore</h3>
+  <div class="para-tabs">
+    <button class="para-tab active" data-p="1" onclick="showPara('ccr','1',this)">Definitions</button>
+    <button class="para-tab" data-p="2" onclick="showPara('ccr','2',this)">Not Homogeneous</button>
+    <button class="para-tab" data-p="3" onclick="showPara('ccr','3',this)">Comparisons</button>
+    <button class="para-tab" data-p="4" onclick="showPara('ccr','4',this)">SES</button>
+    <button class="para-tab" data-p="5" onclick="showPara('ccr','5',this)">Sampling</button>
+    <button class="para-tab" data-p="6" onclick="showPara('ccr','6',this)">Measurement</button>
+    <button class="para-tab" data-p="7" onclick="showPara('ccr','7',this)">Publishing</button>
+    <button class="para-tab" data-p="8" onclick="showPara('ccr','8',this)">Sensitivity</button>
+  </div>
+  <div id="ccr-1" class="para-panel visible" style="flex:1;overflow:auto;">
+    <div class="card gold"><h4 style="color:var(--gold);margin-bottom:8px;">1. Operational Definitions Must Be Meaningful &amp; Relevant</h4>
+    <p style="font-size:.83em;line-height:1.55;margin-bottom:8px;">Racial and ethnic group labels carry legal, cultural, and political meanings that vary widely. Religion adds further complexity. Multiple worldviews must be considered when defining constructs.</p>
+    <p style="font-size:.83em;line-height:1.55;"><strong>Example:</strong> "Help-seeking" defined solely as "visiting a mental health professional" excludes prayer, talking to elders, and community support — all legitimate and culturally grounded forms of help-seeking in many Black communities.</p></div>
+  </div>
+  <div id="ccr-2" class="para-panel" style="flex:1;overflow:auto;">
+    <div class="card teal"><h4 style="color:#7ee8d8;margin-bottom:8px;">2. Ethnic/Cultural Groups Are NOT Homogeneous</h4>
+    <p style="font-size:.83em;line-height:1.55;margin-bottom:8px;">"African American men" is not one thing. Variation exists across race, gender, geography, immigration status, age, culture, generation, and class. Treating "Black men" as a monolithic category erases this heterogeneity.</p>
+    <p style="font-size:.83em;line-height:1.55;"><strong>Research implication:</strong> Sample carefully. Report subgroup variation. Avoid conclusions that flatten diversity into stereotypes.</p></div>
+  </div>
+  <div id="ccr-3" class="para-panel" style="flex:1;overflow:auto;">
+    <div class="card purple"><h4 style="color:#c4b5fd;margin-bottom:8px;">3. Caution with Within- &amp; Between-Group Comparisons</h4>
+    <p style="font-size:.83em;line-height:1.55;margin-bottom:8px;"><strong>Ethnocentrism:</strong> When white norms become the invisible comparison standard, Black communities are always positioned as deficient rather than different. This is a structural bias in much published research.</p>
+    <p style="font-size:.83em;line-height:1.55;"><strong>Cultural Equivalency:</strong> Demonstrate that your measures work equivalently across groups before comparing them. Use an ecological perspective — understand communities in context, not deficit.</p></div>
+  </div>
+  <div id="ccr-4" class="para-panel" style="flex:1;overflow:auto;">
+    <div class="card" style="border-left:4px solid var(--gold);"><h4 style="color:var(--gold);margin-bottom:8px;">4. Be Aware of Socioeconomic Influences</h4>
+    <p style="font-size:.83em;line-height:1.55;margin-bottom:8px;"><strong>Class and Caste:</strong> Social standing shapes health, behavior, and how people respond to research. A study on Black men's mental health that ignores poverty, housing insecurity, or employment discrimination misses a core driver of the outcomes it studies.</p>
+    <p style="font-size:.83em;line-height:1.55;"><strong>Researcher characteristics:</strong> A researcher's own class position shapes how they design studies, recruit participants, and interpret findings — especially when there is a class gap between researcher and community.</p></div>
+  </div>
+  <div id="ccr-5" class="para-panel" style="flex:1;overflow:auto;">
+    <div class="card teal"><h4 style="color:#7ee8d8;margin-bottom:8px;">5. Assess Sampling Strategies Carefully</h4>
+    <p style="font-size:.83em;line-height:1.55;margin-bottom:8px;"><strong>Issues with convenience sampling:</strong> Using whoever is most available (e.g., students at a single HBCU) severely limits representation and generalizability. Geographic and local influences compound this.</p>
+    <ul class="content-list"><li>Is your sample representative of the target population?</li><li>Can findings be replicated across different samples and locations?</li><li>Consider sampling limitations explicitly when reporting your findings</li></ul></div>
+  </div>
+  <div id="ccr-6" class="para-panel" style="flex:1;overflow:auto;">
+    <div class="card purple"><h4 style="color:#c4b5fd;margin-bottom:8px;">6. Know the Limitations of Measuring Variables</h4>
+    <ul class="content-list" style="gap:8px;">
+      <li><strong>Instrument Bias:</strong> Was this scale developed and validated with Black populations? If not, it may not accurately capture the construct in your sample</li>
+      <li><strong>Measurement Sensitivity:</strong> Does the instrument capture the full range of variation in your population, or are items too coarse?</li>
+      <li><strong>Language:</strong> Translation must preserve cultural meaning — not just words. Back-translation is the standard practice.</li>
+      <li><strong>Observations:</strong> Observer identity and cultural background shape what gets noticed and what gets recorded</li>
+    </ul></div>
+  </div>
+  <div id="ccr-7" class="para-panel" style="flex:1;overflow:auto;">
+    <div class="card gold"><h4 style="color:var(--gold);margin-bottom:8px;">7. Recognize Difficulties in Publishing Study Findings</h4>
+    <ul class="content-list" style="gap:8px;">
+      <li>Findings that challenge widely held views of ethnic groups face resistance from peer reviewers and editors</li>
+      <li><strong>Reporting "differences" as deficiencies:</strong> Journals may frame Black-white differences as Black deficits — resist this framing actively</li>
+      <li>Publication in lesser-known journals limits exposure of findings to the broader field</li>
+      <li>Stigma of publishing in journals associated with racial justice can reduce perceived prestige — do it anyway</li>
+    </ul></div>
+  </div>
+  <div id="ccr-8" class="para-panel" style="flex:1;overflow:auto;">
+    <div class="card teal"><h4 style="color:#7ee8d8;margin-bottom:8px;">8. Be Sensitive to Gender, Sexual Orientation, Race &amp; Ethnicity</h4>
+    <p style="font-size:.83em;line-height:1.55;margin-bottom:8px;">Research insensitivity takes many forms — all produce distorted findings and harm communities:</p>
+    <div class="two-col" style="gap:6px;font-size:.8em;">
+      <div style="padding:4px;"><strong style="color:#f87171;">Domination:</strong> One group's experience treated as the norm</div>
+      <div style="padding:4px;"><strong style="color:#f87171;">Monolithic:</strong> Ignoring variation within groups</div>
+      <div style="padding:4px;"><strong style="color:#f87171;">Omission:</strong> Excluding communities from samples entirely</div>
+      <div style="padding:4px;"><strong style="color:#f87171;">Invisibility:</strong> Not naming or centering race in analysis</div>
+      <div style="padding:4px;"><strong style="color:#f87171;">Over-generalization:</strong> Applying findings from one group to all</div>
+      <div style="padding:4px;"><strong style="color:#f87171;">Double Standards:</strong> Holding marginalized groups to higher scrutiny</div>
+    </div></div>
+  </div>
+</div>
+
+<!-- ═══ S31 STRENGTHS-BASED PERSPECTIVE ═══ -->
+<div class="slide" id="s37">
+  <h2 class="slide-title">Toward a Strengths-Based Perspective</h2>
+  <h3 class="sub-title">Five practical strategies for ethical, equitable research with cultural and ethnic communities</h3>
+  <div style="display:flex;flex-direction:column;gap:8px;flex:1;overflow:auto;">
+    <div class="card gold">
+      <h4 style="color:var(--gold);margin-bottom:6px;">1. Diversity vs. Stereotyping — Three Levels of Study</h4>
+      <div class="three-col" style="gap:6px;margin-top:6px;font-size:.8em;">
+        <div style="background:rgba(201,168,76,.1);border-radius:6px;padding:7px;"><strong>Exploratory:</strong> Do group differences even exist?</div>
+        <div style="background:rgba(201,168,76,.1);border-radius:6px;padding:7px;"><strong>Descriptive:</strong> What are the differences?</div>
+        <div style="background:rgba(201,168,76,.1);border-radius:6px;padding:7px;"><strong>Explanatory:</strong> Are differences causally linked to group characteristics?</div>
+      </div>
+    </div>
+    <div class="card teal">
+      <h4 style="color:#7ee8d8;margin-bottom:6px;">2. Increase Research Participation of Cultural &amp; Ethnic Groups</h4>
+      <ul class="content-list">
+        <li><strong>Respect for people's time</strong> — collect only what is necessary; do not over-burden participants</li>
+        <li><strong>Respect for people's finances</strong> — provide adequate compensation; address transportation and childcare barriers</li>
+        <li><strong>Promote the relevance of the study</strong> — explain explicitly why this research matters to this specific community</li>
+        <li><strong>Build research relationships</strong> — invest in community trust before data collection begins, not after</li>
+      </ul>
+    </div>
+    <div class="card purple">
+      <h4 style="color:#c4b5fd;margin-bottom:6px;">3. Use Culturally Sensitive Research Methodologies</h4>
+      <ul class="content-list">
+        <li><strong>Pilot studies:</strong> Test instruments and procedures with community members before full deployment</li>
+        <li><strong>Culturally adapted instruments:</strong> Develop or adapt measures grounded in community knowledge rather than transplanting instruments from other populations</li>
+        <li><strong>Language:</strong> Translation must preserve cultural meaning, not just words — use back-translation with community review</li>
+      </ul>
+    </div>
+    <div class="two-col" style="gap:8px;">
+      <div class="card" style="border-left:4px solid var(--teal);">
+        <h4 style="color:#7ee8d8;margin-bottom:6px;">4. Group vs. Individual Differences</h4>
+        <p style="font-size:.82em;line-height:1.5;">Use both quantitative (group patterns) and qualitative (individual stories) methods to capture within-group variation. Statistical differences between groups do not determine the experience of any individual Black man.</p>
+      </div>
+      <div class="card gold">
+        <h4 style="color:var(--gold);margin-bottom:6px;">5. Use Findings to Support Integration</h4>
+        <ul class="content-list" style="font-size:.82em;">
+          <li>Focus on how members of oppressed groups <em>successfully cope</em> with harsh realities — not just on deficits</li>
+          <li>Recognize the role of oppression as a structural, not individual, problem</li>
+          <li>Use findings to support change in social and political norms, not just individual behavior</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S32 TECHNOLOGY + CULTURAL COMPETENCY REFLECTION ═══ -->
+<div class="slide" id="s38">
+  <h2 class="slide-title">Technology, Culture &amp; Your Research Posture</h2>
+  <h3 class="sub-title">Cautions about technology in cultural research + a cultural competency self-assessment</h3>
+  <div class="two-col" style="flex:1;overflow:auto;gap:14px;">
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <div class="card" style="border-left:4px solid var(--gold);">
+        <h4 style="color:var(--gold);margin-bottom:8px;">⚠️ Technology Cautions in Cultural Research</h4>
+        <ul class="content-list">
+          <li><strong>Anonymous participants:</strong> Online research removes relational accountability — participants are harder to protect and easier to exploit</li>
+          <li><strong>Forged or faked data:</strong> Without direct interaction, response quality and authenticity are harder to verify</li>
+          <li><strong>No non-verbal cues:</strong> You lose signals that flag distress, misunderstanding, or discomfort in participants</li>
+          <li><strong>Digital divide:</strong> Online-only methods systematically exclude populations with less internet access — often the most marginalized communities</li>
+        </ul>
+      </div>
+      <div class="note" style="font-size:.82em;">
+        Technology is not neutral. Digital tools embed assumptions about who has access, who is comfortable, and whose data matters. Use technology in service of relationship — not as a replacement for it.
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <h4 style="color:var(--gold);font-size:.9em;">✏️ Cultural Competency Self-Assessment</h4>
+      <div style="font-size:.8em;color:rgba(255,255,255,.6);">Which of the 8 considerations do you feel LEAST prepared for — and why?</div>
+      <textarea class="reflection-area" id="ccr-ref1" rows="2" placeholder="I feel least prepared for... because..."></textarea>
+      <div style="font-size:.8em;color:rgba(255,255,255,.6);">Imagine you are designing a study on Black men's mental health. Name one specific step you will take to ensure cultural competency in your methods.</div>
+      <textarea class="reflection-area" id="ccr-ref2" rows="2" placeholder="One specific step I will take is... because..."></textarea>
+      <div style="font-size:.8em;color:rgba(255,255,255,.6);">What is one assumption about Black men in research you are willing to actively challenge?</div>
+      <textarea class="reflection-area" id="ccr-ref3" rows="2" placeholder="An assumption I need to examine is..."></textarea>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="reflection-save" onclick="saveReflection('ccr-ref1','');saveReflection('ccr-ref2','');saveReflection('ccr-ref3','');showSaved('ccr-ref-saved')">💾 Save</button>
+        <span class="reflection-saved" id="ccr-ref-saved">✓ Saved!</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S33 ACTIVITY — PARADIGM SELF-ASSESSMENT ═══ -->
+<div class="slide" id="s39">
+  <h2 class="slide-title">✏️ Activity — Paradigm Self-Assessment</h2>
+  <h3 class="sub-title">Which paradigm aligns with your values as a researcher? Answer honestly — there is no right answer.</h3>
+  <div id="psa-container" style="flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px;">
+    <div id="psa-q1" class="card" style="border-left:4px solid var(--gold);">
+      <p style="font-size:.88em;font-weight:700;margin-bottom:8px;color:var(--gold);">1. When you think about research on Black men's mental health, what do you believe is most important?</p>
+      <div id="psa1-opts" style="display:flex;flex-direction:column;gap:6px;">
+        <button class="quiz-opt" onclick="psaSelect(1,this,'post')">Measuring the scale of the problem accurately using validated instruments and large samples</button>
+        <button class="quiz-opt" onclick="psaSelect(1,this,'con')">Understanding the deep, lived meaning of the experience from the men themselves</button>
+        <button class="quiz-opt" onclick="psaSelect(1,this,'prag')">Using whatever methods best answer my specific research question — QUAL, QUANT, or both</button>
+        <button class="quiz-opt" onclick="psaSelect(1,this,'trans')">Challenging the structural conditions that create the problem in the first place</button>
+      </div>
+    </div>
+    <div id="psa-q2" class="card" style="border-left:4px solid var(--gold);">
+      <p style="font-size:.88em;font-weight:700;margin-bottom:8px;color:var(--gold);">2. What role should the researcher play?</p>
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        <button class="quiz-opt" onclick="psaSelect(2,this,'post')">An objective expert who stays detached to avoid bias</button>
+        <button class="quiz-opt" onclick="psaSelect(2,this,'con')">A co-constructor who builds knowledge with participants through relationship</button>
+        <button class="quiz-opt" onclick="psaSelect(2,this,'prag')">A problem-solver who chooses the role that best serves the research purpose</button>
+        <button class="quiz-opt" onclick="psaSelect(2,this,'trans')">An ally who is transparent about their values and actively works to dismantle injustice</button>
+      </div>
+    </div>
+    <div id="psa-q3" class="card" style="border-left:4px solid var(--gold);">
+      <p style="font-size:.88em;font-weight:700;margin-bottom:8px;color:var(--gold);">3. What should research ultimately be FOR?</p>
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        <button class="quiz-opt" onclick="psaSelect(3,this,'post')">Generating reliable, replicable knowledge that advances the field</button>
+        <button class="quiz-opt" onclick="psaSelect(3,this,'con')">Creating thick, contextualized understanding of how people make meaning</button>
+        <button class="quiz-opt" onclick="psaSelect(3,this,'prag')">Producing actionable insights that solve real-world problems</button>
+        <button class="quiz-opt" onclick="psaSelect(3,this,'trans')">Advancing equity and justice, especially for communities historically harmed by research</button>
+      </div>
+    </div>
+    <div id="psa-result" style="display:none;" class="card gold">
+      <h4 style="color:var(--gold);margin-bottom:6px;" id="psa-result-title"></h4>
+      <p style="font-size:.84em;line-height:1.55;" id="psa-result-text"></p>
+      <p style="font-size:.8em;color:rgba(255,255,255,.6);margin-top:8px;">Remember: most researchers blend paradigms. The goal is self-awareness — not a fixed label.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S34 FOUR-MINUTE JOURNAL ═══ -->
+<div class="slide" id="s40">
+  <h2 class="slide-title">✏️ Four-Minute Journal</h2>
+  <h3 class="sub-title">Barry (2014) — 1 Minute Per Box. Timer starts when you are ready.</h3>
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap;">
+    <button id="fmj-btn" onclick="fmjStart()" style="background:var(--teal);color:white;border:none;border-radius:6px;padding:8px 18px;font-weight:700;cursor:pointer;font-size:.9em;">▶ Start (4:00)</button>
+    <div style="flex:1;min-width:140px;background:rgba(255,255,255,.15);border-radius:10px;height:10px;overflow:hidden;">
+      <div id="fmj-bar" style="height:100%;width:0%;background:var(--teal);border-radius:10px;transition:width .5s linear;"></div>
+    </div>
+    <span id="fmj-time" style="font-weight:700;color:var(--gold);min-width:50px;">4:00</span>
+    <span id="fmj-lbl" style="font-size:.8em;color:rgba(255,255,255,.6);"></span>
+  </div>
+  <div class="two-col" style="flex:1;gap:10px;">
+    <div style="display:flex;flex-direction:column;gap:4px;">
+      <div id="lbl1" style="background:var(--navy);padding:6px 10px;border-radius:6px 6px 0 0;font-size:.82em;font-weight:700;">📝 What I Remember</div>
+      <textarea id="fmj1" class="reflection-area" rows="5" placeholder="1 min — key concepts from Week 1 that stuck with you..." style="border-radius:0 0 6px 6px;border-top:none;"></textarea>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:4px;">
+      <div id="lbl2" style="background:var(--teal);padding:6px 10px;border-radius:6px 6px 0 0;font-size:.82em;font-weight:700;">💭 What I Think</div>
+      <textarea id="fmj2" class="reflection-area" rows="5" placeholder="1 min — your reaction, opinion, or feeling about paradigms, ethics, and cultural competency..." style="border-radius:0 0 6px 6px;border-top:none;"></textarea>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:4px;">
+      <div id="lbl3" style="background:var(--purple);padding:6px 10px;border-radius:6px 6px 0 0;font-size:.82em;font-weight:700;">👂 What I Heard</div>
+      <textarea id="fmj3" class="reflection-area" rows="5" placeholder="1 min — a quote, idea, or phrase from this week that you want to remember..." style="border-radius:0 0 6px 6px;border-top:none;"></textarea>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:4px;">
+      <div id="lbl4" style="background:var(--orange);padding:6px 10px;border-radius:6px 6px 0 0;font-size:.82em;font-weight:700;">🎨 Draw Something</div>
+      <canvas id="fmj-canvas" width="400" height="110" style="background:rgba(255,255,255,.06);border-radius:0 0 6px 6px;cursor:crosshair;width:100%;display:block;"></canvas>
+      <div style="display:flex;gap:6px;align-items:center;margin-top:4px;">
+        <button class="reset-btn" onclick="clearFmjCanvas()">🗑️ Clear</button>
+        <input type="color" id="fmj-color" value="#C9A84C" style="width:26px;height:26px;border:none;cursor:pointer;border-radius:4px;">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S35 WEEK 2 WRAP-UP ═══ -->
+<div class="slide" id="s41">
+  <h2 class="slide-title">Week 1 Wrap-Up</h2>
+  <h3 class="sub-title">What We Covered — Key Takeaways Across All Three Sessions</h3>
+  <div class="two-col" style="flex:1;overflow:auto;gap:12px;">
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <div class="card gold">
+        <h4 style="color:var(--gold);margin-bottom:6px;">🧭 Paradigms</h4>
+        <ul class="content-list">
+          <li>Five paradigms: Post-Positivist, Constructivist, Pragmatic, Transformative, Indigenous</li>
+          <li>Each answers: Axiology, Ontology, Epistemology, Methodology differently</li>
+          <li>Transformative + Constructivist paradigms are especially powerful for Black men's research</li>
+        </ul>
+      </div>
+      <div class="card teal">
+        <h4 style="color:#7ee8d8;margin-bottom:6px;">🌱 Theory</h4>
+        <ul class="content-list">
+          <li>Theory = systematic, interrelated ideas that explain phenomena — not a bible</li>
+          <li>Key frameworks: MMRI, Nigrescence, Racial Socialization, ERI</li>
+          <li>Theory as living instrument: provisional, supplementable, responsive to data</li>
+        </ul>
+      </div>
+      <div class="card purple">
+        <h4 style="color:#c4b5fd;margin-bottom:6px;">🔍 Reflexivity</h4>
+        <ul class="content-list">
+          <li>Ongoing examination of how your identity shapes your research</li>
+          <li>Epistemic privilege = insider insight + insider blind spots</li>
+          <li>Write your positionality statement — who are you in relation to this community?</li>
+        </ul>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <div class="card red">
+        <h4 style="color:#f87171;margin-bottom:6px;">⚖️ Ethics</h4>
+        <ul class="content-list">
+          <li>Nuremberg Code → IRBs → National Research Act → Belmont Report</li>
+          <li>Belmont: Respect for Persons, Beneficence, Justice</li>
+          <li>NASW: Service, Social Justice, Dignity, Relationships, Integrity, Competence</li>
+          <li>Ethics runs through every stage — not just the consent form</li>
+        </ul>
+      </div>
+      <div class="card" style="border-left:4px solid var(--teal);">
+        <h4 style="color:#7ee8d8;margin-bottom:6px;">🤝 Culturally Competent Research</h4>
+        <ul class="content-list">
+          <li>8 considerations: definitions, heterogeneity, comparisons, SES, sampling, measurement, publishing, sensitivity</li>
+          <li>Strengths-based: center how communities <em>thrive</em>, not just where they struggle</li>
+          <li>Technology is not neutral — digital methods embed assumptions about access</li>
+        </ul>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px;margin-top:4px;">
+        <div style="font-size:.82em;font-weight:700;color:rgba(255,255,255,.6);">Final Reflection — Coming in Week 3: Variables, hypotheses, and research questions</div>
+        <textarea class="reflection-area" id="wrapup" rows="3" placeholder="What is one thing from this week that changed how you think about research? Which paradigm feels closest to your values — and why?"></textarea>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button class="reflection-save" onclick="saveReflection('wrapup','wrapup-saved')">💾 Save</button>
+          <span class="reflection-saved" id="wrapup-saved">Saved!</span>
+          <button class="reset-btn" onclick="printReflections()">🖨️ Print Notes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:10px;padding-top:8px;border-top:2px solid rgba(255,255,255,.1);">
+    <p style="color:rgba(255,255,255,.4);font-size:.8em;">Mixed Methods Research Crash Course &nbsp;·&nbsp; Week 1</p>
+  </div>
+</div>
+
+</div><!-- /stage -->
+
+
+<!-- NAV -->
+<div id="nav">
+  <button class="nav-btn" id="btn-prev" onclick="changeSlide(-1)" disabled>← Back</button>
+  <div id="dots"></div>
+  <button class="nav-btn" id="btn-next" onclick="changeSlide(1)">Next →</button>
+</div>
+</div><!-- /shell -->
+
+<script>
+const TOTAL = 41;
+let current = 1, visited = new Set([1]);
+
+// ── Navigation ──────────────────────────────────────────────
+function updateProgress() {
+  const pct = ((current-1)/(TOTAL-1))*100;
+  document.getElementById('progress-fill').style.width = pct+'%';
+  document.getElementById('slide-counter').textContent = current+' / '+TOTAL;
+  document.getElementById('btn-prev').disabled = current===1;
+  document.getElementById('btn-next').disabled = current===TOTAL;
+  buildDots();
+}
+function buildDots() {
+  const c = document.getElementById('dots'); c.innerHTML='';
+  for(let i=1;i<=TOTAL;i++){
+    const d=document.createElement('button');
+    d.className='dot'+(visited.has(i)?' visited':'')+(i===current?' current':'');
+    d.onclick=()=>goTo(i); c.appendChild(d);
+  }
+}
+function goTo(n) {
+  if(n<1||n>TOTAL) return;
+  document.getElementById('s'+current).classList.remove('active');
+  current=n; visited.add(n);
+  document.getElementById('s'+current).classList.add('active');
+  if(current===40) setTimeout(initFmjCanvas,250);
+  updateProgress();
+  loadAudit();
+}
+function changeSlide(dir){goTo(current+dir);}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowDown') changeSlide(1);
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp') changeSlide(-1);
+});
+
+// ── Flip cards ──────────────────────────────────────────────
+function flipCard(el){el.querySelector('.flip-inner').classList.toggle('flipped');}
+
+// ── Expandable theory steps ─────────────────────────────────
+function toggleStep(el){el.classList.toggle('open');}
+
+// ── Paradigm tabs (s16) ─────────────────────────────────────
+function showPara(prefix,id,btn){
+  const slide=btn.closest('.slide');
+  slide.querySelectorAll('.para-panel').forEach(p=>p.classList.remove('visible'));
+  slide.querySelectorAll('.para-tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById(prefix+'-'+id).classList.add('visible');
+  btn.classList.add('active');
+}
+
+// ── Drag-drop paradigm match (s12) ─────────────────────────
+let dragId=null;
+function pmDrag(e){dragId=e.target.id;}
+function pmOver(e){e.preventDefault();e.currentTarget.classList.add('over');}
+function pmDrop(e,zone){
+  e.preventDefault();
+  e.currentTarget.classList.remove('over');
+  const el=document.getElementById(dragId);
+  if(el) e.currentTarget.appendChild(el);
+}
+document.querySelectorAll('.drop-zone').forEach(dz=>{
+  dz.addEventListener('dragleave',()=>dz.classList.remove('over'));
+});
+function checkPM(){
+  const items=document.querySelectorAll('.drag-item');
+  let correct=0;
+  items.forEach(item=>{
+    const ans=item.dataset.answer;
+    const parent=item.parentElement.id;
+    if(parent==='dz-'+ans){item.style.background='rgba(39,103,73,.4)';item.style.borderColor='#68D391';correct++;}
+    else{item.style.background='rgba(155,35,53,.3)';item.style.borderColor='#f87171';}
+  });
+  const fb=document.getElementById('pm-feedback');
+  fb.style.display='block';
+  fb.style.color=correct===4?'#68D391':'var(--gold)';
+  fb.innerHTML=correct===4?'✅ All correct! Great paradigm thinking.':
+    `${correct}/4 correct. Review the paradigm slides (7–11) and try again.`;
+}
+function resetPM(){
+  const container=document.getElementById('pm-items');
+  document.querySelectorAll('.drag-item').forEach(item=>{
+    item.style.background='';item.style.borderColor='';
+    container.appendChild(item);
+  });
+  document.getElementById('pm-feedback').style.display='none';
+}
+
+// ── Theory mapping study selector ──────────────────────────
+function selectStudy(btn,text){
+  document.querySelectorAll('#study-btns .quiz-opt').forEach(b=>b.style.background='');
+  btn.style.background='rgba(201,168,76,.2)';
+  const sel=document.getElementById('study-selected');
+  sel.style.display='block';sel.textContent='Selected: '+text;
+}
+
+// ── Paradigm self-assessment ────────────────────────────────
+const psaScores={post:0,con:0,prag:0,trans:0};
+const psaAnswered={1:false,2:false,3:false};
+const psaDescriptions={
+  post:'You lean Post-Positivist. You value rigor, objectivity, and measurable evidence. Your strength is precision — you build the empirical foundation others stand on. For research with Black men, pair this with reflexivity and a clear commitment to whose lives your numbers represent.',
+  con:'You lean Constructivist. You center human meaning, context, and lived experience. Your strength is depth — you surface what surveys miss. For research with Black men, this lets you hear their stories on their own terms.',
+  prag:'You lean Pragmatic. You are a problem-solver who lets the question determine the method. Your strength is flexibility — you refuse to be boxed in. For research with Black men, stay explicit about whose problems you\'re solving and for whom.',
+  trans:'You lean Transformative. You believe research must challenge oppression and advance justice. Your strength is commitment — you won\'t separate scholarship from accountability. For research with Black men, this paradigm asks the hardest and most necessary questions.'
+};
+function psaSelect(q,btn,para){
+  const parent=btn.parentElement;
+  parent.querySelectorAll('.quiz-opt').forEach(b=>{b.style.background='';b.style.borderColor='';});
+  btn.style.background='rgba(201,168,76,.15)';btn.style.borderColor='var(--gold)';
+  if(!psaAnswered[q]){psaScores[para]++;psaAnswered[q]=para;}
+  else{psaScores[psaAnswered[q]]--;psaScores[para]++;psaAnswered[q]=para;}
+  if(psaAnswered[1]&&psaAnswered[2]&&psaAnswered[3]){
+    let top='post',max=0;
+    Object.entries(psaScores).forEach(([k,v])=>{if(v>max){max=v;top=k;}});
+    const names={post:'Post-Positivist',con:'Constructivist',prag:'Pragmatic',trans:'Transformative'};
+    document.getElementById('psa-result-title').textContent='Your paradigm lean: '+names[top];
+    document.getElementById('psa-result-text').textContent=psaDescriptions[top];
+    document.getElementById('psa-result').style.display='block';
+  }
+}
+
+// ── Knowledge Source Audit ──────────────────────────────────
+function saveAudit(){
+  var keys=['ka-belief-1','ka-source-1','ka-conf-1','ka-test-1',
+            'ka-belief-2','ka-source-2','ka-conf-2','ka-test-2',
+            'ka-belief-3','ka-source-3','ka-conf-3','ka-test-3',
+            'ka-before','ka-after'];
+  keys.forEach(function(k){
+    var el=document.getElementById(k); if(!el) return;
+    if(el.tagName==='SELECT') localStorage.setItem('audit-'+k, el.options[el.selectedIndex].value);
+    else localStorage.setItem('audit-'+k, el.value);
+  });
+  var s=document.getElementById('ka-saved');
+  if(s){s.style.opacity=1; setTimeout(function(){s.style.opacity=0;},2000);}
+}
+function loadAudit(){
+  var keys=['ka-belief-1','ka-source-1','ka-conf-1','ka-test-1',
+            'ka-belief-2','ka-source-2','ka-conf-2','ka-test-2',
+            'ka-belief-3','ka-source-3','ka-conf-3','ka-test-3',
+            'ka-before','ka-after'];
+  keys.forEach(function(k){
+    var el=document.getElementById(k); if(!el) return;
+    var val=localStorage.getItem('audit-'+k); if(val===null) return;
+    if(el.tagName==='SELECT'){
+      for(var i=0;i<el.options.length;i++) if(el.options[i].value===val){el.selectedIndex=i;break;}
+    } else { el.value=val; }
+  });
+}
+
+// ── Reflections ─────────────────────────────────────────────
+function saveReflection(areaId,savedId){
+  const el=document.getElementById(areaId);
+  if(el){el.style.borderColor='var(--teal)';setTimeout(()=>el.style.borderColor='',1500);}
+  if(savedId){const s=document.getElementById(savedId);if(s){s.style.display='inline';setTimeout(()=>s.style.display='none',2500);}}
+}
+function showSaved(id){const s=document.getElementById(id);if(s){s.style.display='inline';setTimeout(()=>s.style.display='none',2500);}}
+function printReflections(){window.print();}
+
+// ── Four-Minute Journal ──────────────────────────────────────
+let fmjTimer=null,fmjSecs=240;
+const lbls=['📝 Box 1: Remember','💭 Box 2: Think','👂 Box 3: Heard','🎨 Box 4: Draw'];
+function fmjStart(){
+  const btn=document.getElementById('fmj-btn');
+  if(fmjTimer){clearInterval(fmjTimer);fmjTimer=null;btn.textContent='▶ Resume';return;}
+  btn.textContent='⏸ Pause';
+  fmjTimer=setInterval(()=>{
+    fmjSecs--;
+    const m=Math.floor(fmjSecs/60),s=fmjSecs%60;
+    document.getElementById('fmj-time').textContent=m+':'+(s<10?'0':'')+s;
+    document.getElementById('fmj-bar').style.width=((240-fmjSecs)/240*100)+'%';
+    const box=Math.min(Math.floor((240-fmjSecs)/60),3);
+    document.getElementById('fmj-lbl').textContent=lbls[box]||'';
+    ['lbl1','lbl2','lbl3','lbl4'].forEach((id,i)=>{
+      const el=document.getElementById(id);if(el)el.style.opacity=i===box?'1':'0.4';
+    });
+    if(fmjSecs<=0){clearInterval(fmjTimer);fmjTimer=null;btn.textContent='✓ Done!';document.getElementById('fmj-lbl').textContent='🎉 Time\'s up!';}
+  },1000);
+}
+let fmjDraw=false,fmjLX=0,fmjLY=0;
+function initFmjCanvas(){
+  const cv=document.getElementById('fmj-canvas');if(!cv)return;
+  const ctx=cv.getContext('2d');ctx.lineCap='round';
+  const sc=()=>({x:cv.width/cv.getBoundingClientRect().width,y:cv.height/cv.getBoundingClientRect().height});
+  const getColor=()=>document.getElementById('fmj-color')?.value||'#C9A84C';
+  cv.addEventListener('mousedown',e=>{fmjDraw=true;const r=cv.getBoundingClientRect(),s=sc();fmjLX=(e.clientX-r.left)*s.x;fmjLY=(e.clientY-r.top)*s.y;});
+  cv.addEventListener('mousemove',e=>{if(!fmjDraw)return;const r=cv.getBoundingClientRect(),s=sc();const x=(e.clientX-r.left)*s.x,y=(e.clientY-r.top)*s.y;ctx.strokeStyle=getColor();ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(fmjLX,fmjLY);ctx.lineTo(x,y);ctx.stroke();fmjLX=x;fmjLY=y;});
+  cv.addEventListener('mouseup',()=>fmjDraw=false);
+  cv.addEventListener('mouseleave',()=>fmjDraw=false);
+  cv.addEventListener('touchstart',e=>{e.preventDefault();const t=e.touches[0],r=cv.getBoundingClientRect(),s=sc();fmjDraw=true;fmjLX=(t.clientX-r.left)*s.x;fmjLY=(t.clientY-r.top)*s.y;});
+  cv.addEventListener('touchmove',e=>{e.preventDefault();if(!fmjDraw)return;const t=e.touches[0],r=cv.getBoundingClientRect(),s=sc();const x=(t.clientX-r.left)*s.x,y=(t.clientY-r.top)*s.y;ctx.strokeStyle=getColor();ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(fmjLX,fmjLY);ctx.lineTo(x,y);ctx.stroke();fmjLX=x;fmjLY=y;});
+  cv.addEventListener('touchend',()=>fmjDraw=false);
+}
+function clearFmjCanvas(){const cv=document.getElementById('fmj-canvas');if(cv)cv.getContext('2d').clearRect(0,0,cv.width,cv.height);}
+
+updateProgress();
+</script>
+</body>
+</html>
